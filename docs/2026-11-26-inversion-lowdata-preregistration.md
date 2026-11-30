@@ -35,3 +35,8 @@ No input reveals which rule applies, unlike a rate difference.
 `v3_ab+ft - fedavg+ft` = +0.0090 [+0.0026, +0.0155], p = 0.02, 5/5 seeds; `v3_ab+ft - v3_ab_shuffled+ft` = +0.0096 [+0.0037, +0.0154], p = 0.01, 5/5 seeds; `oracle+ft - v3_ab+ft` = +0.0015 [-0.0001, +0.0032], p = 0.06, 4/5 seeds.
 **Both pre-registered conditions hold: the fingerprint works at 3% on this shift.** Weights (mean over seeds): v3_ab self 0.200 | own group 0.771 | other group 0.029; shuffled 0.200 | 0.322 | 0.478; oracle 0.200 | 0.800 | 0.000.
 **Reading:** the label fingerprint finds the true groups (77% of the weight on the own group against 80% for the oracle) and recovers about 85% of the oracle's gain; the shuffled control, which spreads weight over both groups, scores the same as FedAvg. Limits as in section 5: inversion is synthetic, one shift level, five seeds.
+
+### 2026-11-30 — addition: the topology fingerprint on the same shift (written BEFORE the run)
+The paper's method is the 14-feature topology fingerprint (`v3_topo`), but only the label fingerprint (`v3_ab`) was run above, and section 5 noted this gap. To close it: `v3_topo` and `v3_topo_shuffled` on the same
+data, level and seeds (`scripts/2026-11-26-inversion-lowdata.py topology`). Rule, same as for `v3_ab`: the topology fingerprint works only if `v3_topo+ft - fedavg+ft` AND `v3_topo+ft - v3_topo_shuffled+ft` have 95% intervals above zero.
+**Expectation (stated before the run):** it does not. On the natural splits `v3_topo` equals its shuffled control (+0.0000, +0.0003), and offline on the pair-rate split the topology fingerprint did not see the group structure (distance ratio 1.10 against 0.39 for the label fingerprint). A different result would mean the topology fingerprint does see rule conflict.

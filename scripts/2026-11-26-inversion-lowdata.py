@@ -2,6 +2,7 @@
 
     python scripts/2026-11-26-inversion-lowdata.py gate          # fedavg + oracle, prints the headroom gate
     python scripts/2026-11-26-inversion-lowdata.py fingerprint   # v3_ab + v3_ab_shuffled (refuses to run unless the gate passed)
+    python scripts/2026-11-26-inversion-lowdata.py topology      # v3_topo + v3_topo_shuffled (added 2026-11-30, see the pre-registration)
     python scripts/2026-11-26-inversion-lowdata.py report
 Resume-safe (checkpoints after every seed). Needs ARMD_DIR.
 """
@@ -31,6 +32,8 @@ def run(arms):
     os.environ.pop("AMR_RNG_PROBE", None)   # SIGFPE guard, see AGENTS.md
     dfx, part = S.build(EXP, load_cohort_frame())
     specs = S.arm_specs()
+    specs["v3_topo"] = dict(BR.PART_B_ARMS["v3_topo"])
+    specs["v3_topo_shuffled"] = dict(BR.PART_B_ARMS["v3_topo"], personalized_shuffle=True)
     kw = dict(seeds=SEEDS, df=dfx, rounds=8, local_epochs=BR.LOCAL_EPOCHS, local_only_epochs=40, hidden=128,
               partition_fn=part, n_clients=10, train_frac=FRAC)
     res = BR.run_part(_res(), {k: specs[k] for k in arms}, prefix=f"inversion/{FRAC}", kw=kw,
@@ -48,7 +51,7 @@ def report(only_gate=False):
     print(S.report(res))
     from amr_fed.federated.budget import finetune_score
     import numpy as np
-    v = {k: np.array([finetune_score(r)["mean"] for r in res[k]["runs"]]) for k in S.ARMS if k in res}
+    v = {k: np.array([finetune_score(r)["mean"] for r in res[k]["runs"]]) for k in (*S.ARMS, "v3_topo_shuffled") if k in res}
     d = v["oracle"] - v["fedavg"]
     ok = _stat(d)["lo"] > 0
     if only_gate:
@@ -64,6 +67,9 @@ if __name__ == "__main__":
     elif a[0] == "fingerprint":
         assert report(only_gate=True), "the headroom gate has not passed; per the pre-registration nothing else is run"
         run(["v3_ab", "v3_ab_shuffled"])
+        report()
+    elif a[0] == "topology":
+        run(["v3_topo", "v3_topo_shuffled"])
         report()
     else:
         report()
