@@ -84,6 +84,21 @@ def server_fn(context: Context):
         sf = cfg["simft"]
         strategy = SimFTStrategy(tau=float(sf["tau"]), self_floor=float(sf["self_floor"]),
                                  flat=bool(sf["flat"]), **common)
+    elif strategy_name == "pfl":
+        from .pfl_baselines import fedamp_weights, fedgta_weights
+        from .strategy import RoundMixStrategy
+        from .task import fedgta_signals
+        pf = cfg["pfl"]
+        if pf["method"] == "fedamp":
+            fn = lambda models, _cfg: fedamp_weights(models, self_weight=float(pf["self_weight"]), sigma=float(pf["sigma"]))  # noqa: E731
+            common["on_fit_config_fn"] = lambda rnd: {"proximal_mu": float(pf["mu"]), "round": rnd}
+        elif pf["method"] == "fedgta":
+            def fn(models, rcfg):
+                moms, confs = fedgta_signals(models, rcfg, lp_steps=int(pf["lp_steps"]), num_moments=int(pf["num_moments"]))
+                return fedgta_weights(moms, confs, gm_alpha=float(pf["gm_alpha"]), threshold=pf["threshold"])
+        else:
+            raise ValueError(f"unknown pfl method {pf['method']!r}")
+        strategy = RoundMixStrategy(fn, pf["method"], **common)
     elif strategy_name == "fedmedian":
         from flwr.server.strategy import FedMedian
         strategy = FedMedian(**common)

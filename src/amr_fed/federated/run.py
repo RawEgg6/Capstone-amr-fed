@@ -199,7 +199,8 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
                personalized_T: float | None = None, personalized_shuffle: bool = False,
                save_assignment: bool = False, train_frac: float = 1.0, save_global: bool = False,
                simft_tau: float = 1.0, simft_self_floor: float = 0.25, simft_flat: bool = False,
-               personalized_fp: str = "topology", personalized_group_of=None):
+               personalized_fp: str = "topology", personalized_group_of=None,
+               pfl: dict | None = None, personalized_exclude: tuple | None = None):
     """partition_fn(df, ...) -> patient->client Series lets us swap the split (ward-
     Dirichlet default, or label_dirichlet / specimen_baseline / topology_split). The fn is
     dispatched by keyword match on its signature (see partition._call_partition): n_clients
@@ -232,15 +233,17 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
     "antibiogram" (label_fingerprints.cross_antibiogram_loss on train rows) or "oracle" (equal weights within the
     known group: personalized_group_of(raw partition label) -> group id; an upper bound for any clustering).
     finetune_epochs also works for strategy="personalized": each hospital fine-tunes its own final model."""
-    if strategy not in ("fedavg", "topology", "fedprox", "fedmedian", "fedtrimmedavg", "personalized", "simft"):
+    if strategy not in ("fedavg", "topology", "fedprox", "fedmedian", "fedtrimmedavg", "personalized", "simft", "pfl"):
         raise ValueError(f"strategy must be one of 'fedavg', 'topology', 'fedprox', "
                          f"'fedmedian', 'fedtrimmedavg', 'personalized', 'simft', got {strategy!r}")
     if strategy == "personalized" and personalized_T is None:
         raise ValueError("strategy='personalized' needs personalized_T")
     if personalized_shuffle and strategy != "personalized":
         raise ValueError("personalized_shuffle=True only applies to strategy='personalized'")
-    if finetune_epochs and strategy not in ("fedavg", "simft", "personalized"):
-        raise ValueError("finetune_epochs only applies to strategy='fedavg', 'simft' or 'personalized'")
+    if finetune_epochs and strategy not in ("fedavg", "simft", "personalized", "pfl"):
+        raise ValueError("finetune_epochs only applies to strategy='fedavg', 'simft', 'personalized' or 'pfl'")
+    if strategy == "pfl" and not pfl:
+        raise ValueError("strategy='pfl' needs pfl={'method': 'fedamp' | 'fedgta', ...}")
     if personalized_fp not in ("topology", "antibiogram", "oracle"):
         raise ValueError(f"personalized_fp must be 'topology', 'antibiogram' or 'oracle', got {personalized_fp!r}")
     if personalized_fp == "oracle" and personalized_group_of is None:
@@ -272,6 +275,11 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
         cfg["simft"] = {"tau": float(simft_tau), "self_floor": float(simft_self_floor), "flat": bool(simft_flat)}
         cfg["val_half"] = val_half = "B"      # half A scores other hospitals' models, half B selects
         print(f"{tag} | strategy=simft (tau={simft_tau}, self_floor={simft_self_floor}, flat={simft_flat})")
+    if strategy == "pfl":
+        defaults = {"fedamp": dict(self_weight=0.5, sigma=10.0, mu=0.01),
+                    "fedgta": dict(gm_alpha=0.65, lp_steps=5, num_moments=13, threshold="fixed")}[pfl["method"]]
+        cfg["pfl"] = dict(defaults, **pfl)
+        print(f"{tag} | strategy=pfl {cfg['pfl']}")
     if strategy in ("topology", "personalized") or save_assignment:
         # fingerprints of every hospital, from ALL rows (v1 / topo) and from TRAIN rows only (v3)
         from ..topology import compute_fingerprint, train_frame
@@ -289,7 +297,9 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
             print(f"{tag} | SHUFFLED v3 fingerprints: hospital c receives hospital perm[c]'s -> {shuffle_perm}")
         if personalized_fp == "topology":
             fps = [TopologyFingerprint(np.asarray(fps_train[str(o)])) for o in order]
-            W = personalized_weights(fps, temperature=float(personalized_T))
+            from ..topology import DEFAULT_EXCLUDE, SIZE_FEATURES
+            excl = DEFAULT_EXCLUDE + SIZE_FEATURES + tuple(personalized_exclude or ())
+            W = personalized_weights(fps, temperature=float(personalized_T), exclude=excl)
         elif personalized_fp == "antibiogram":
             from ..label_fingerprints import cross_antibiogram_loss, weights_from_dissimilarity
             D = cross_antibiogram_loss([train_frame(df[df[PK].map(assign) == c], seed) for c in range(n_clients)])
@@ -358,7 +368,7 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
 
     ngpu = (0.9 / n_clients) if DEVICE == "cuda" else 0.0
     reset_fed_history()
-    if strategy == "simft":
+    if strategy in ("simft", "pfl"):
         reset_simft_files()
     free_gpu()  # clear the local-only phase's allocations before the Ray clients start
     run_simulation(  # returns None in flwr 1.23; the strategy logs per-round F1 to disk
@@ -409,7 +419,7 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
     if finetune_epochs:
         # FedAvg + fine-tune: start every hospital from the FINAL global model, train a few local
         # epochs, and pick (epoch incl. 0, own cutoff) on that hospital's validation rows.
-        gp = None if strategy in ("simft", "personalized") else load_global_params()
+        gp = None if strategy in ("simft", "personalized", "pfl") else load_global_params()
         ft_f1, ft_aucs, ft_thr, ft_ep, ft_detail = [], [], [], [], []
         for c in range(n_clients):
             data = load_client_graph(c)
@@ -489,6 +499,8 @@ def run_fedavg(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
             "personalized_T": personalized_T, "personalized_shuffle": personalized_shuffle,
             "personalized_fp": personalized_fp if strategy == "personalized" else None,
             "simft": cfg.get("simft"), "simft_rounds": read_simft_rounds() if strategy == "simft" else None,
+            "pfl": cfg.get("pfl"), "pfl_rounds": read_simft_rounds() if strategy == "pfl" else None,
+            "personalized_exclude": list(personalized_exclude) if personalized_exclude else None,
             "agg_weights": agg_weights, "fingerprints_all": fps_all, "fingerprints_train": fps_train,
             "n_triples": n_triples, "local_detail": lo.get("detail"),
             "records": _slim_records(records),
@@ -508,7 +520,8 @@ def run_multiseed(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
                   personalized_T: float | None = None, personalized_shuffle: bool = False,
                   save_assignment: bool = False, train_frac: float = 1.0, save_global: bool = False,
                   simft_tau: float = 1.0, simft_self_floor: float = 0.25, simft_flat: bool = False,
-                  personalized_fp: str = "topology", personalized_group_of=None):
+                  personalized_fp: str = "topology", personalized_group_of=None,
+                  pfl: dict | None = None, personalized_exclude: tuple | None = None):
     """Run FedAvg over several seeds; report mean +/- std to denoise the partition +
     training randomness. partition_fn swaps the split (default ward-Dirichlet at `alpha`;
     pass label_dirichlet / specimen_baseline for the non-IID settings).
@@ -540,7 +553,8 @@ def run_multiseed(alpha: float = 0.5, n_clients: int = 5, rounds: int = 10,
                                save_global=save_global, simft_tau=simft_tau,
                                simft_self_floor=simft_self_floor, simft_flat=simft_flat,
                                personalized_fp=personalized_fp,
-                               personalized_group_of=personalized_group_of))
+                               personalized_group_of=personalized_group_of,
+                               pfl=pfl, personalized_exclude=personalized_exclude))
 
     def ms(key):
         vals = [r[key] for r in runs if r.get(key) is not None and r[key] == r[key]]  # drop None/NaN

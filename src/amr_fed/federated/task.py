@@ -11,6 +11,7 @@ via disk (fixed path) rather than in-memory globals.
 from __future__ import annotations
 
 import json
+import os
 import random
 import tempfile
 from collections import OrderedDict
@@ -40,7 +41,7 @@ CANONICAL_EDGES = [
 
 CLIENTS_DIR = Path(tempfile.gettempdir()) / "amr_fed_clients"
 FED_HISTORY = CLIENTS_DIR / "fed_history.jsonl"
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = os.environ.get("AMR_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")  # AMR_DEVICE=mps opts in to the Mac GPU
 
 # Contract for topology-aware aggregation (Phase 5): the client's fit() metrics carry
 # its fingerprint — a JSON list of floats in topology.FEATURE_NAMES order — under this
@@ -356,6 +357,43 @@ def cross_eval_losses(models, cfg: dict, half: str = "A") -> np.ndarray:
 
 
 @torch.no_grad()
+def fedgta_signals(models, cfg: dict, lp_steps: int = 5, num_moments: int = 13) -> tuple[list, list]:
+    """FedGTA's per-hospital upload (moments of the propagated labels, confidence), adapted to organism-antibiotic pair
+    nodes (see ``pfl_baselines``). Hospital j's model scores its own train and validation rows; a pair's label is the mean of
+    its true train labels and its predicted validation probabilities. Test rows are never read. One graph in memory at a time."""
+    from .pfl_baselines import moments_and_confidence, pair_adjacency
+    moms, confs = [], []
+    for j, w in enumerate(models):
+        data = load_client_graph(j).to(DEVICE)
+        tri, y = data.triple_index.to(DEVICE), data.triple_label.to(DEVICE).float()
+        tf = getattr(data, "triple_feat", None)
+        tf = tf.to(DEVICE) if tf is not None else None
+        tr, va = data.train_mask.to(DEVICE), data.val_mask.to(DEVICE)
+        keep = tr | va
+        model = init_model_on(data, cfg)
+        set_weights(model, w)
+        model.eval()
+        p = torch.sigmoid(model(data.x_dict, data.edge_index_dict, tri[:, keep], tf[keep] if tf is not None else None))
+        val = torch.where(va[keep], p, torch.zeros_like(p))                          # soft labels only where unlabeled
+        lab = torch.where(tr[keep], y[keep], torch.zeros_like(p))                    # true labels where labeled
+        soft = (val + lab).cpu().numpy()
+        o, a = tri[1, keep].cpu().numpy(), tri[2, keep].cpu().numpy()
+        n_abx = int(a.max()) + 1
+        pid = o.astype(np.int64) * n_abx + a
+        uniq, inv = np.unique(pid, return_inverse=True)
+        cnt = np.bincount(inv).astype(np.float64)
+        pos = np.bincount(inv, weights=soft) / np.maximum(cnt, 1.0)
+        y0 = np.stack([1.0 - pos, pos], axis=1)
+        adj, deg = pair_adjacency(uniq // n_abx, uniq % n_abx)
+        m, c = moments_and_confidence(adj, deg, y0, steps=lp_steps, num_moments=num_moments)
+        moms.append(m)
+        confs.append(c)
+        del model, data
+        free_gpu()
+    return moms, confs
+
+
+@torch.no_grad()
 def local_eval_full(model, data, val_half: str | None = None) -> dict:
     """Score the model on this hospital's VAL and TEST rows in one pass.
 
@@ -383,7 +421,7 @@ def local_eval_full(model, data, val_half: str | None = None) -> dict:
             continue
         logits = model(data.x_dict, data.edge_index_dict, tri[:, mask],
                        tf[mask] if tf is not None else None)
-        p = torch.sigmoid(logits).double().cpu().numpy()
+        p = torch.sigmoid(logits).cpu().double().numpy()
         yn = y[mask].cpu().numpy()
         out[f"{name}_grid"] = macro_f1_grid(yn, p).tolist()
         # raw detail for later analysis: confusion counts at every cutoff + probability histograms
