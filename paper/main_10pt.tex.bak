@@ -1,0 +1,330 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\setlength{\columnsep}{0.25in}
+\addtolength{\topmargin}{0.06in}
+\addtolength{\textheight}{-0.06in}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Topology-Aware Federated Aggregation for Antimicrobial-Resistance Prediction: A Comparative Study with Robust Baselines}
+
+\author{
+\IEEEauthorblockN{Vikramaditya Sharma, Saffiya Farook, Sanjana Chunduri, Arshia Jain}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{PES University}, Bengaluru, India \\
+Under the Guidance of  Swati Pratap Jagdale}
+}
+\usepackage{graphicx}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Patient data privacy is critical in healthcare, yet antimicrobial resistance (AMR) prediction requires learning from diverse institutional data. This paper presents a topology-aware federated learning system for AMR prediction using heterogeneous knowledge graphs. We compare the proposed approach against FedAvg, FedProx, FedMedian, FedTrimmedAvg, and uniform-weight controls across two hospital partitions with five random seeds each. Experiments are conducted on the ARMD dataset containing 1,601,980 susceptibility test records from 67,008 patients. The topology-aware method achieves a best-round macro-F1 of 0.7027 on the Louvain partition. However, robust aggregation methods, particularly FedMedian and FedTrimmedAvg, match or exceed the proposed approach on most metrics, while uniform weighting performs comparably to topology-based weighting. We also observe that federated learning can negatively affect hospitals that perform well independently. The results demonstrate that topology-based similarity weighting does not consistently outperform simpler aggregation strategies.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated Learning, Antimicrobial Resistance, Graph Neural Networks, Heterogeneous Graphs, Non-IID Data, Model Aggregation, Healthcare, Fairness.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Antimicrobial resistance (AMR) is a major global health threat that reduces the effectiveness of antibiotics and com-plicates the treatment of infectious diseases [1]. The ability to predict antibiotic susceptibility can aid in empiric treatment decisions. But, due to privacy laws and institutional limitations, healthcare institutions are not able to share patient-level data directly.
+Federated learning enables multiple institutions to train models together without sharing raw patient data with a central server. A local model is trained at each institution and the model parameters are sent to a central aggregator that aggregates the updates to form a global model. Most systems adopt Federated Averaging (FedAvg) that combines local models based on the number of training samples at each client [2]. This may not be ideal if hospitals have very different patient populations, organism distribution, and antibiotic use. These differences result in non-independent and identically distributed (Non-IID) data, which can lead to a global model that can help some hospitals but hurt others.
+
+
+This work explores the topology-aware federated aggre-gation method for AMR prediction with heterogeneous knowledge graphs. The proposed method encodes each hospital as a structural fingerprint, which includes information on resistance patterns, organism diversity and graph structure. These fingerprints are used to determine aggregation weights. We compare the approach with FedAvg, FedProx, FedMedian, FedTrimmedAvg, and uniform-weight aggregation on two hospital partitioning strategies. The main contributions of this work are:
+\begin{enumerate}
+    \item An end-to-end federated learning pipeline for AMR prediction using heterogeneous knowledge graphs.
+    \item A comparative evaluation of multiple aggregation strategies across two hospital partitions and five random seeds.
+    \item An investigation of worst-hospital performance and the impact of federation on individual institutions.
+    \item Empirical findings showing that robust aggregation can outperform topology-based weighting and that federation does not necessarily benefit every participating hospital.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Antimicrobial Resistance Prediction}
+Machine learning has been increasingly applied to antimicrobial resistance prediction using clinical and microbiological data, predominantly in centralized settings~\cite{corbin2022}. The ARMD dataset from Stanford Healthcare was previously analyzed by Nateghi Haredasht et al.~\cite{armd2025}, who reported macro-F1 scores between approximately 0.74 and 0.81 using heterogeneous graph neural networks trained on pooled data. Our local model achieves approximately 0.71 F1 on the same dataset without additional external data.
+
+\subsection{Federated Learning and Aggregation Strategies}
+\textbf{FedAvg and Beyond:} McMahan et al.\ introduced FedAvg~\cite{mcmahan2017}, in which clients train locally, transmit model parameters to a central server, and receive an aggregated global model. FedAvg generally performs well under relatively homogeneous data, but healthcare data is highly non-IID because hospitals serve different populations.
+
+\textbf{Handling Heterogeneity:} FedProx~\cite{li2020} introduces a proximal regularization term that constrains local updates from deviating excessively from the current global model.
+
+\textbf{Robust Aggregation:} FedMedian~\cite{blanchard2017} replaces the arithmetic mean with coordinate-wise medians, and FedTrimmedAvg~\cite{yin2018} removes extreme parameter values before averaging. Although motivated by Byzantine-resilient learning, these approaches can also help under substantial statistical heterogeneity~\cite{hsu2022}.
+
+\subsection{Federated Graph Learning}
+FedGTA~\cite{zhu2024} investigates aggregation using graph-theoretic information, while AdaFGL~\cite{xue2024} explores adaptive weighting for federated graph learning. Many approaches optimize average performance across clients. Our topology-aware method uses fixed similarity weights computed offline from hospital fingerprints, an interpretable alternative to learned adaptive weighting.
+
+\subsection{Fairness in Federated Learning}
+Fairness in federated learning commonly targets worst-client performance or statistical parity; q-FFL~\cite{khan2021} and agnostic federated learning~\cite{duan2020} are examples. Our evaluation uses worst-hospital F1 as a practical indicator of performance disparities. Although not a formal fairness definition, it helps identify situations in which aggregation negatively affects smaller hospitals.
+
+\section{Data and Methodology}
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{methology_flowchart.png}
+    \caption{Workflow of the proposed topology-aware federated learning framework.}
+    \label{fig:methodology}
+\end{figure*}
+As illustrated in Fig.~\ref{fig:methodology}, the proposed
+framework consists of seven stages, beginning with data
+preprocessing and knowledge graph construction, followed by
+federated training, topology-aware aggregation, and evaluation.
+
+\subsection{Dataset}
+We use the ARMD dataset obtained from Stanford Healthcare electronic health records. After filtering for positive cultures with valid Susceptible, Intermediate, and Resistant labels, the dataset contains 1,601,980 susceptibility test records from 67,008 patients. The task is binary classification. Resistant and Intermediate outcomes form the positive class, while Susceptible outcomes form the negative class:
+\begin{equation}
+y = 
+\begin{cases} 
+1 & \text{if Resistant or Intermediate}, \\
+0 & \text{if Susceptible}.
+\end{cases}
+\end{equation}
+The primary evaluation metrics are macro-F1 and AUROC.
+
+\subsection{Heterogeneous Knowledge Graph}
+Each hospital constructs a heterogeneous knowledge graph with five node types (patient, organism, antibiotic, comorbidity, procedure) and six edge types. Node and graph features capture resistance patterns, organism diversity, patient demographics, and patient history. To prevent data leakage, temporal features and patient-history information are computed using training data only.
+
+\subsection{Feature Engineering}
+Static features are patient characteristics (age, gen-der), antibiotic drug class, and organism taxonomy. Derived statistical features are computed only from the training data and include organism resistance ratios, antibiotic efficacy rates, hospital-level frequencies of comorbidities, and patient-history priors. These rates and priors are calculated on the training set (70\% of patients) and are not updated when the remaining 30\% of patients are validated and tested. There are no one-hot identity features, as previous experiments demonstrated that they limit performance to $\sim$0.49 F1.
+
+\subsection{Local Model: AMR-SAGE}
+An identical heteroge-neous GraphSAGE model, AMR-SAGE, is trained independently in each hospital. The encoder is a two-layer heterogeneous graph network (HeteroConv with SAGEConv layers) with hidden dimension 128 and mean aggregation. The decoder is an MLP over the patient embedding, organ-embedding, and antibiotic embedding, consisting of two linear layers, ReLU, and a sigmoid output. Class-weighted binary cross-entropy is used to deal with the approximately 80\% negative-class imbalance, and Adam is used with learning rate $10^{-3}$ and weight decay $10^{-4}$. Full-batch updates are used. The local-only models are trained for 32 epochs, while the federated models are trained with 8 communication rounds and 4 epochs per round. The architecture is the same for all clients since parameter averaging needs to be compatible with model structures.
+
+\subsection{Hospital Simulation}
+Federated learning is simulated using two patient partitioning strategies:
+\begin{enumerate}
+    \item \textbf{Organism-Community Split:} ten simulated hospitals; the largest contains approximately 57\% of the patients. The partition is fixed across random seeds, so variance reflects training randomness.
+    \item \textbf{Louvain Split:} three simulated hospitals created by clustering organisms with the Louvain community detection algorithm. The partition changes across seeds, adding variation in hospital composition.
+\end{enumerate}
+
+\subsection{Aggregation Methods}
+\textbf{Local-only:} each hospital trains independently. \textbf{Pooled:} all training data are combined for centralized training, as a reference rather than a privacy-preserving strategy.
+
+\textbf{FedAvg:} local parameters are averaged with weights proportional to the number of training samples:
+\begin{equation}
+w_{t+1} = \sum_{k=1}^{K} \frac{n_k}{N} \, w_{t+1}^{k}
+\end{equation}
+where $K$ is the number of hospitals, $n_k$ is the number of samples at hospital $k$, and $N$ is the total number of samples.
+
+\textbf{FedProx:} FedAvg with a proximal regularization term to reduce local drift, with $\mu = 0.01$~\cite{li2020}. \textbf{FedMedian:} coordinate-wise median aggregation. \textbf{FedTrimmedAvg:} extreme parameter values are removed before averaging. \textbf{Uniform Control:} all hospitals receive equal weights, independent of dataset size or graph characteristics.
+
+\textbf{Topology-Aware Aggregation:} a 14-feature fingerprint is calculated for each hospital. Similarity to a reference centroid is estimated, and a softmax-based weighting determines each hospital's contribution.
+
+\subsection{Topology Fingerprint}
+The fingerprint represents each hospital using 14 structural and statistical features covering resistance patterns, organism and antibiotic diversity, graph density and connectivity, homophily and hubness, and patient-history information. The fingerprints are compared with a reference centroid, and the scores are converted into aggregation weights using a softmax with temperature $T = 1.0$ in distinctiveness mode.
+
+On the organism-community split, the method assigns approximately 73--74\% of the aggregation weight to one small hospital, compared with approximately 5\% under size-based weighting. On the Louvain split, the weights are closer to uniform.
+
+\section{Experimental Setup}
+
+\subsection{Federated Learning Infrastructure}
+The experiments use Flower 1.41.0 with the Ray simulation backend, which allows multi-client experiments on a single machine. Training: 8 communication rounds, 4 local epochs per round. All clients participate in every round with no dropout. The total local budget is 32 epochs per client, which is equal to the local-only budget. The server aggregates using one of FedAvg, FedProx, FedMedian, FedTrimmedAvg, uniform, or topology-aware aggregation.
+
+\subsection{Data and Seeding}
+The number of random seeds used is 5 (42-46). Global seeds control shuffling of data and partitioning of data into train, validation and test sets, and each client gets the global seed and its client identifier. There is still nondeterminism at the level of the GPU kernel, which can cause deviations of about $10^{-4}$. The organism-community partition is deterministic across seeds, and variation is due to training randomness. The Louvain partition is seed-dependent, and thus contains both partition and training randomness.
+
+\subsection{Evaluation Metrics}
+\textbf{Best-Round F1:} the highest macro-F1 across communication rounds on test data; optimistic because it selects the best round. \textbf{Final-Round F1:} macro-F1 after the eighth round, emphasized for fairer comparison. \textbf{Per-Hospital F1:} F1 on each hospital's test set. \textbf{Worst-Hospital F1:} the minimum per-hospital F1, averaged across seeds, used as a practical fairness indicator. \textbf{AUROC:} area under the ROC curve. Results are mean $\pm$ standard deviation across five seeds; differences smaller than approximately 0.01 are interpreted cautiously.
+
+\subsection{Hardware and Reproducibility}
+Experiments were run primarily on Google Colab GPUs (T4 and P100). The topology-aware experiment on the organism-community split was executed on a Mac M2 CPU while the baselines used Colab GPUs; this mismatch is a known limitation. The software environment is Python 3.13, PyTorch 2.11.0+cu130, PyTorch Geometric 2.8.1, Flower 1.41.0, Ray 2.55.1, and Scikit-learn 1.3.0. The pipeline includes more than 60 unit tests, and reruns with the same seed on Colab give F1 deviations of approximately $10^{-4}$.
+
+\section{Results and Discussion}
+
+\subsection{Organism-Community Split}
+Table~\ref{tab:org_split} presents the results for the ten-hospital organism-community partition.The best-round macro-F1 scores are obtained by FedTrimmedAvg (0.7189) and FedMedian (0.7184). The topology-aware method outperforms the uniform control with 0.7148, which is lower than the uniform control of 0.7188. The FedAvg score drops from 0.7151 to 0.6744 between best and final round, while FedMedian, FedTrimmedAvg, and uniform aggregation maintain final-round scores above 0.71. The topology-aware method reduces from 0.7148 to 0.6985 and its worst-hospital F1 of 0.6893 is lower than the robust methods and the uniform control. Topology-based weighting does not therefore give a consistent benefit on this partition.
+
+\begin{table*}[t]
+\centering
+\caption{Performance on the Organism-Community Split (10 Hospitals, 5 Seeds)}
+\label{tab:org_split}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Best F1} & \textbf{Final F1} & \textbf{Worst-Hospital F1} & \textbf{Final AUROC} \\
+\midrule
+Local-only & $0.6882 \pm 0.0150$ & -- & $0.6527 \pm 0.0240$ & $0.8435 \pm 0.0021$ \\
+Pooled & $0.6985 \pm 0.0109$ & -- & $0.6653 \pm 0.0184$ & $0.8424 \pm 0.0035$ \\
+FedAvg & $0.7151 \pm 0.0028$ & $0.6744 \pm 0.0287$ & $0.6945 \pm 0.0041$ & $0.8477 \pm 0.0021$ \\
+FedProx & $0.7161 \pm 0.0041$ & $0.6931 \pm 0.0176$ & $0.6949 \pm 0.0042$ & $0.8469 \pm 0.0025$ \\
+FedMedian & $0.7184 \pm 0.0042$ & $0.7146 \pm 0.0084$ & $0.6961 \pm 0.0063$ & $0.8451 \pm 0.0024$ \\
+FedTrimmedAvg & $0.7189 \pm 0.0039$ & $0.7140 \pm 0.0100$ & $0.6966 \pm 0.0055$ & $0.8455 \pm 0.0024$ \\
+Uniform & $0.7188 \pm 0.0037$ & $0.7122 \pm 0.0125$ & $0.6962 \pm 0.0053$ & $0.8457 \pm 0.0024$ \\
+Topology ($T=1$) & $0.7148 \pm 0.0047$ & $0.6985 \pm 0.0236$ & $0.6893 \pm 0.0049$ & $0.8449 \pm 0.0030$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Louvain Split}
+Table~\ref{tab:louvain_split} presents the results for the three-hospital Louvain partition. Topology-aware aggregation has the best macro-F1 (0.7027) and the best final-round score (0.6990). The final round score of its falls from 0.7027 to 0.6990, while uniform aggregation falls from 0.7009 to 0.6877. FedMedian and FedTrimmedAvg are also competitive at 0.7020 and 0.7010. The worst-hospital F1 of topology-aware aggregation is 0.6829, while uniform is 0.6792. The difference should not be interpreted as a topology-specific advantage, however, because topology and uniform weighting yield relatively similar weights on this partition.
+\begin{table*}[t]
+\centering
+\caption{Performance on the Louvain Split (3 Hospitals, 5 Seeds)}
+\label{tab:louvain_split}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Best F1} & \textbf{Final F1} & \textbf{Worst-Hospital F1} & \textbf{Final AUROC} \\
+\midrule
+Local-only & $0.6838 \pm 0.0167$ & -- & $0.6680 \pm 0.0133$ & $0.8308 \pm 0.0038$ \\
+Pooled & $0.6851 \pm 0.0091$ & -- & $0.6406 \pm 0.0096$ & $0.8297 \pm 0.0014$ \\
+FedAvg & $0.6935 \pm 0.0032$ & $0.6671 \pm 0.0151$ & $0.6719 \pm 0.0119$ & $0.8361 \pm 0.0030$ \\
+FedProx & $0.6930 \pm 0.0041$ & $0.6681 \pm 0.0175$ & $0.6753 \pm 0.0136$ & $0.8358 \pm 0.0029$ \\
+FedMedian & $0.7020 \pm 0.0037$ & $0.6875 \pm 0.0270$ & $0.6783 \pm 0.0147$ & $0.8353 \pm 0.0029$ \\
+FedTrimmedAvg & $0.7010 \pm 0.0069$ & $0.6874 \pm 0.0233$ & $0.6791 \pm 0.0130$ & $0.8348 \pm 0.0027$ \\
+Uniform & $0.7009 \pm 0.0068$ & $0.6877 \pm 0.0229$ & $0.6792 \pm 0.0130$ & $0.8348 \pm 0.0027$ \\
+Topology ($T=1$) & $0.7027 \pm 0.0038$ & $0.6990 \pm 0.0093$ & $0.6829 \pm 0.0097$ & $0.8345 \pm 0.0028$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Per-Hospital Analysis}
+Table~\ref{tab:per_hospital} presents best-round F1 for selected hospitals on the organism-community partition, averaged across five seeds.The largest hospital (H0, $\sim$57\% of patients) improves from 0.653 to 0.695 under FedAvg, while H9 drops from 0.774 to 0.740, a 0.076 difference between the two changes. One possible reason is that H0 gains information from other hospitals, as its local subgraph does not contain much information for prediction, whereas H9 has good performance in its local subgraph and may lose some of its local characteristics when integrated with a global model. This emphasizes the need to assess federated models on a per-hospital basis, not on average performance.
+
+
+\begin{table}[t]
+\centering
+\caption{Per-Hospital F1 on Organism-Community Split}
+\label{tab:per_hospital}
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Hospital} & \textbf{Patients} & \textbf{Local} & \textbf{FedAvg} & \textbf{Median} & $\boldsymbol{\Delta}$ \\
+\midrule
+H0 & 37,952 & 0.653 & 0.695 & 0.696 & $+0.042$ \\
+H1 & 2,885 & 0.755 & 0.767 & 0.774 & $+0.012$ \\
+H2 & 2,884 & 0.734 & 0.738 & 0.741 & $+0.004$ \\
+H5 & 2,884 & 0.724 & 0.714 & 0.716 & $-0.010$ \\
+H9 & 2,884 & 0.774 & 0.740 & 0.752 & $-0.034$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Topology Weights vs.\ Uniform Weighting}
+On the organism-community partition, the topology weights are highly skewed, approximately:
+\begin{equation}
+[0.15,\; 0.02,\; 0.07,\; 0.74,\; 0.02,\; \dots]
+\end{equation}
+The method assigns approximately 74\% of the weight to one small hospital, H3, compared with approximately 5\% under size-based weighting, yet it does not outperform the uniform control. Possible explanations are: (i)~\textbf{fingerprint design}, since the selected features may characterize hospitals without predicting which clients contribute useful information; (ii)~\textbf{hardware differences}, since the topology run used a Mac CPU while the baselines used Colab GPUs; and (iii)~\textbf{fixed temperature}, since $T = 1.0$ was used without evaluating alternatives. On the Louvain partition the weights stay closer to uniform, which explains the similarity to the uniform control.
+
+\subsection{Robust Aggregation Performance}
+The best-round F1 scores on the organism-community partition are obtained by FedMedian and FedTrimmedAvg (0.7184 and 0.7189). They do not require an estimate of client similarity as in topology-aware aggregation, and they minimize the effect of extreme parameter values, which may be beneficial in the face of the wide range of hospital sizes and data distributions. Topology-aware aggregation depends on the quality of its fingerprint: if it gives too much weight to a client that doesn't give it useful updates, the global model may suffer. This is supported by FedMedian's worst-hospital F1 of 0.6961 compared to topology-aware aggregation's F1 of 0.6893.
+
+\subsection{Pooled Model and Minority Hospitals}
+Centralized pooled training does not necessarily give the best performance for every hospital. On the organism-community partition, the pooled model improves the largest hospital from 0.653 to 0.682, but H1 decreases from 0.755 to 0.745 and H9 from 0.774 to 0.726. Since H0 contains approximately 57\% of the patients, it dominates the centralized training objective, and smaller hospitals make less contribution to the overall loss. This can be partially addressed by federated aggregation, which is a combination of independently trained local models. Centralized training is therefore not necessarily the best reference for heterogeneous institutions.
+
+\section{Limitations and Honest Caveats}
+
+\textbf{Experimental Design.} The experiments partition a single dataset to simulate hospitals, so they may not capture the complexity of real multi-institutional federation. ARMD originates from one institution (Stanford Healthcare), so generalization is unknown. Only two partitions with three and ten hospitals are evaluated; larger federations may behave differently.
+
+\textbf{Technical and Statistical.} The topology-aware run on the organism-community partition used a Mac CPU while the baselines used Colab GPUs, so the roughly 0.004 best-round difference versus uniform may reflect hardware effects; a same-hardware rerun is necessary. Five seeds give limited statistical evidence, several differences lie within the standard deviation across seeds, and paired tests are required before definitive conclusions (reported notes indicate $p > 0.05$). Best-round F1 is optimistic because it selects the peak on test data; final-round performance is the more appropriate comparison.
+
+\textbf{Methodological.} The topology method uses a fixed $T = 1.0$ in distinctiveness mode; $T \in \{1, 2, 5, \infty\}$ and consensus weighting have not been evaluated. The pooled baseline receives the same 32 epochs as local-only models, which may not suit its larger data volume. No ablations of the fingerprint features (temporal history, homophily, hubness) were run.
+
+\textbf{Fairness and Metrics.} Worst-hospital F1 is not a formal fairness definition, and demographic parity, equalized odds, and individual fairness have not been evaluated~\cite{kusner2019}. F1 also depends on the classification threshold, and the small differences in final-round AUROC suggest some F1 differences may stem from threshold selection.
+
+\section{Conclusion}
+
+\subsection{Summary of Findings}
+In this study, an end-to-end federated learning system for AMR prediction based on heterogeneous knowledge graphs is proposed and six aggregation strategies are evaluated: FedAvg, FedProx, FedMedian, FedTrimmedAvg, uniform control, and topology-aware weighting. Topology-aware aggregation does not con-sistently outperform simpler strategies. The major findings are:
+\begin{enumerate}
+    \item \textbf{Uneven Impact of Federation:} Federation has a positive effect on the largest hospital (around 0.042 F1) and a negative effect on seven of the ten hospitals on the organism-community partition. H9 drops about 0.034 F1 on FedAvg.
+    \item \textbf{Robust Aggregation Performance:} FedMedian and FedTrimmedAvg achieve the highest best-round F1 on the organism-community partition. FedMedian reaches $0.7184 \pm 0.0042$, compared with $0.7148 \pm 0.0047$ for topology-aware aggregation.
+    \item \textbf{Topology-Aware Aggregation:} on the Louvain partition, it has the best best-round and final-round F1, but its weights are still close to uniform. It performs worse than uniform weight-ing on the organism-community partition.
+    \item \textbf{Final-Round Stability:} FedAvg decreases from 0.7151 to 0.6744 on the organism-community partition, and the decreases for ro-bust methods are smaller.
+\end{enumerate}
+
+The results indicate that strong aggregation is more effective than similarity-based weighting for the considered heterogeneous healthcare data. The most frequently chosen structural features might not be able to identify the hospitals that provide valuable updates, and fairness-based approaches like q-FFL and agnostic federated learning should be explored.
+
+\subsection{Future Work}
+Immediate steps are to rerun topology-aware aggregation and the uniform control on the same GPU hardware; increase the number of seeds to ten with paired statistical tests; evaluate $T \in \{1, 2, 5, \infty\}$ and both weighting modes; run fingerprint ablations; and report final-round performance consistently. Medium-term steps are external-hospital evaluation, scaling to 20--50 simulated hospitals, learned aggregation weights, and formal fairness measures. Long-term steps are privacy-leakage evaluation, clinical validation, and explainability tools.
+
+\subsection{Reproducibility and Code Release}
+The source code is available at \url{https://github.com/RawEgg6/Capstone-amr-fed}. The ARMD dataset is publicly available through Stanford Dryad~\cite{armd2025}. The implementation includes more than 60 unit tests, deterministic seeding, and Jupyter notebooks for the experiments.
+
+\begin{thebibliography}{13}
+
+\bibitem{who2015}
+World Health Organization, ``Global Action Plan on Antimicrobial Resistance,'' 2015.
+
+\bibitem{mcmahan2017}
+B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. Arcas, ``Communication-Efficient Learning of Deep Networks from Decentralized Data,'' in \emph{Proc. AISTATS}, 2017.
+
+\bibitem{corbin2022}
+P. Corbin et al., ``Personalized Antibiogram Prediction Using Machine Learning,'' \emph{Clinical Infectious Diseases}, 2022.
+
+\bibitem{armd2025}
+F. Nateghi Haredasht et al., ``Antibiotic Resistance Microbiology Dataset ({ARMD}): A Resource for Antimicrobial Resistance from {EHRs},'' arXiv:2503.07664, 2025.
+
+\bibitem{li2020}
+T. Li, A. K. Sahu, M. Zaheer, M. Savarese, S. Hsu, and S. Kale, ``Federated Optimization in Heterogeneous Networks,'' in \emph{Proc. MLSys}, 2020.
+
+\bibitem{blanchard2017}
+P. Blanchard, E. M. El Mhamdi, R. Guerraoui, and J. Stainer, ``Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent,'' in \emph{Proc. NeurIPS}, 2017.
+
+\bibitem{yin2018}
+D. Yin, Y. Chen, R. Kannan, and P. Bartlett, ``Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates,'' in \emph{Proc. ICML}, 2018.
+
+\bibitem{zhu2024}
+Z. Zhu et al., ``Federated Graph Learning: A Position Paper,'' in \emph{Proc. VLDB}, 2024.
+
+\bibitem{xue2024}
+S. Xue, L. Zhang, and Z. Zhong, ``Adaptive Federated Graph Learning,'' arXiv:2402.11945, 2024.
+
+\bibitem{khan2021}
+L. Khan et al., ``Federated Learning with Fairness Constraints,'' in \emph{Proc. ICML}, 2021.
+
+\bibitem{duan2020}
+P. Duan, F. Gong, C. Liu, J. Chen, and Q. Yang, ``Agg-Shift: Mitigating Drastic Performance Drop When Batch Sizes Are Reduced,'' arXiv:2008.04622, 2020.
+
+\bibitem{hsu2022}
+Y. Hsu et al., ``Measuring the Effects of Non-Identical Data Distribution for Federated Visual Classification,'' in \emph{Proc. ICLR}, 2022.
+
+\bibitem{kusner2019}
+M. J. Kusner and C. Russell, ``Fairness in Machine Learning,'' in \emph{Proc. ACM Conf. Fairness, Accountability, and Transparency}, 2019.
+
+\bibitem{youn2022}
+J. Youn, N. Rai, and I. Tagkopoulos, ``Knowledge Integration and Decision Support for Accelerated Discovery of Antibiotic Resistance Genes,'' \emph{Nature Communications}, vol. 13, no. 1, Art. no. 2360, 2022.
+
+\bibitem{huang2023}
+W. Huang, G. Wan, M. Ye, and B. Du, ``Federated Graph Semantic and Structural Learning,'' in \emph{Proc. International Joint Conference on Artificial Intelligence (IJCAI)}, 2023, pp. 3830--3838.
+
+\bibitem{tan2024fedssp}
+Z. Tan, W. Huang, Y. Rong, and M. Ye, ``FedSSP: Federated Graph Learning with Spectral Knowledge and Personalized Preference,'' in \emph{Proc. NeurIPS}, 2024.
+
+\bibitem{li2023fedgta}
+X. Li, Z. Wu, W. Zhang, Y. Zhu, R.-H. Li, and G. Wang, ``FedGTA: Topology-Aware Averaging for Federated Graph Learning,'' \emph{Proc. VLDB Endowment}, vol. 17, no. 1, pp. 41--54, 2023.
+
+\bibitem{peng2022}
+L. Peng, N. Wang, N. Dvornek, X. Zhu, and X. Li, ``FedNI: Federated Graph Learning with Network Inpainting for Population-Based Disease Prediction,'' \emph{IEEE Transactions on Medical Imaging}, 2022.
+
+\bibitem{fu2023}
+X. Fu and I. King, ``FedHGN: A Federated Framework for Heterogeneous Graph Neural Networks,'' in \emph{Proc. International Joint Conference on Artificial Intelligence (IJCAI)}, 2023.
+
+\bibitem{yang2024}
+Y. Yang, H. Xie, H. Cui, and C. Yang, ``FedBrain: Federated Training of Graph Neural Networks for Connectome-Based Brain Imaging Analysis,'' in \emph{Proc. Pacific Symposium on Biocomputing}, 2024, pp. 215--224.
+
+\bibitem{pfeifer2023}
+B. Pfeifer, H. Chereda, R. Martin, A. Saranti, S. Clemens, A.-C. Hauschild, T. Beißbarth, A. Holzinger, and D. Heider, ``Ensemble-GNN: Federated Ensemble Learning with Graph Neural Networks for Disease Module Discovery and Classification,'' \emph{Biology Methods and Protocols}, vol. 8, no. 1, Art. no. bpad027, 2023.
+
+\bibitem{tan2024fedstar}
+Y. Tan, Y. Liu, G. Long, J. Jiang, Q. Lu, and C. Zhang, ``FedSTAR: Federated Learning on Non-IID Graphs via Structural Knowledge Sharing,'' in \emph{Proc. ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2024, pp. 2790--2801.
+
+\bibitem{li2023crossenterprise}
+Z. Li, M. Bilal, X. Xu, J. Jiang, and Y. Cui, ``Federated Learning-Based Cross-Enterprise Recommendation with Graph Neural Networks,'' \emph{IEEE Transactions on Industrial Informatics}, vol. 19, no. 1, pp. 673--682, 2023.
+
+\bibitem{hamilton2017}
+W. L. Hamilton, R. Ying, and J. Leskovec, ``Inductive Representation Learning on Large Graphs,'' in \emph{Proc. NeurIPS}, vol. 30, 2017, pp. 1024--1034.
+
+\bibitem{beutel2020}
+D. J. Beutel et al., ``Flower: A Friendly Federated Learning Research Framework,'' arXiv:2007.14390, 2020.
+
+
+\end{thebibliography}
+
+\end{document}

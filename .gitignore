@@ -27,3 +27,8 @@ ray_results/
 .DS_Store
 .vscode/
 .idea/
+# --- Raw run results hold patient ids in `assignment`; commit the sanitized archive instead (scripts/export_results.py) ---
+results/
+paper/*.log
+paper/*.synctex.gz
+paper/*.aux
