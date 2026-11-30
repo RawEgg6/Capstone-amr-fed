@@ -39,3 +39,7 @@ The `long` and `ft8` runs of notebook 21 Part A at `train_frac = 0.03` (`budget_
 **Expectations:** the inversion gate passes (earlier +0.0074 at 3 seeds) and both fingerprints beat their controls by less than at 3%; the pair-rate gate fails again.
 
 ## 7. Iterations (append below, dated)
+
+### 2026-11-30 — addition before any run: a second FedAMP setting
+Smoke test (1% data, 1 seed): with sigma = 10 the cosine similarities of the hospitals' parameters are so close to 1 that `fedamp` gives every neighbour the same weight (0.056 each, self 0.5), i.e. it is equal-neighbour averaging, not attention.
+To give the method a fair chance we add `fedamp_s100` (sigma = 100, everything else unchanged), registered now, before any run, and report both settings. Neither is tuned on test data. Expectation: `fedamp_s100` still ties FedAvg+FT on the natural splits; on `shift25` it may gain a little if parameter cosine separates the groups.
