@@ -43,3 +43,24 @@ The `long` and `ft8` runs of notebook 21 Part A at `train_frac = 0.03` (`budget_
 ### 2026-11-30 — addition before any run: a second FedAMP setting
 Smoke test (1% data, 1 seed): with sigma = 10 the cosine similarities of the hospitals' parameters are so close to 1 that `fedamp` gives every neighbour the same weight (0.056 each, self 0.5), i.e. it is equal-neighbour averaging, not attention.
 To give the method a fair chance we add `fedamp_s100` (sigma = 100, everything else unchanged), registered now, before any run, and report both settings. Neither is tuned on test data. Expectation: `fedamp_s100` still ties FedAvg+FT on the natural splits; on `shift25` it may gain a little if parameter cosine separates the groups.
+
+### 2026-12-02 — results of all stages (5 seeds 42-46 unless noted; unweighted mean F1 after fine-tune, gain over FedAvg+FT, paired, 95% t-interval)
+All runs finished on one Apple M2 (queue `scripts/2026-11-30-queue3.sh`, 2026-12-01 23:58 to 2026-12-02 01:28). Raw files `results/*.json` (archived in `results_archive/`).
+
+**A. Rule-only split (`rule25`, 3%) — the gate PASSED**: oracle − FedAvg+FT +0.0069 [+0.0034, +0.0105] (5/5). So the dependent stages ran.
+- Label fingerprint `v3_ab` +0.0060 [+0.0027, +0.0093]; over its shuffled control +0.0057 [+0.0006, +0.0108] (4/5).
+- Topology fingerprint `v3_topo` +0.0020 [−0.0012, +0.0052]; over its shuffled control +0.0003 [−0.0017, +0.0023] (2/5). **On pure rule conflicts without a case-mix difference the topology fingerprint does not beat its control** (this is what we had expected on the era split; it holds here). On the era split the topology gain (+0.0045 over control) is partly the case-mix difference between eras.
+- Baselines: SimFT +0.0023, FedAMP +0.0023, FedAMP s100 +0.0019, FedGTA −fixed +0.0016 (all intervals include 0); FedGTA-median +0.0051 [+0.0005, +0.0098] (5/5).
+- Feature ablation: `v3_topo_histonly` +0.0065 [+0.0028, +0.0102] (= oracle); `v3_topo_labelfree` +0.0013 [−0.0024, +0.0050] (ties FedAvg+FT). The history prior rate (a label-derived feature) is what carries the topology fingerprint.
+
+**B. Era split (`shift25`) at 3%, baselines and ablation**: see handoff §2 (FedAMP/FedGTA fixed/SimFT tie FedAvg+FT; FedGTA-median +0.0073; `v3_topo_histonly` +0.0108).
+
+**C. Natural splits at 3% (seeds 42-44)**: nothing consistently beats FedAvg+FT. Only FedGTA on Louvain, +0.0023 [+0.0003, +0.0043] (3/3), is above 0; FedAMP is worse on Louvain (−0.0058).
+
+**D. Budget control at 3% (5 seeds)**: org10 federation beats equally-trained local-only (FT(40)−local@40 +0.0052 [−0.0000, +0.0105], size-weighted; FT(104)−local@104 +0.0072 [+0.0020, +0.0124]); Louvain ties. Unweighted org10 +0.0143 / +0.0183.
+
+**E. Full data (100%), 5 seeds**
+- Era split: FedAvg+FT 0.7750; oracle +0.0075 [+0.0057, +0.0092] (5/5); `v3_ab` +0.0058 [+0.0041, +0.0074]; `v3_ab` shuffled +0.0005 [−0.0004, +0.0015]; `v3_topo` +0.0037 [+0.0029, +0.0045]; `v3_topo` shuffled +0.0011 [+0.0001, +0.0020]. v3_ab − control +0.0052 [+0.0042, +0.0063]; v3_topo − control +0.0026 [+0.0019, +0.0033]; both 5/5. The inversion gain persists at full data but is small (about 0.4–0.6 F1 points).
+- Pair-rate split: FedAvg+FT 0.6963; oracle +0.0005 [−0.0003, +0.0013] (4/5). **Gate FAILED at full data too**: realistic rate differences leave no headroom for similarity weighting, at either data level. Nothing further was run (as registered).
+
+**Expectation check**: the full-data inversion effect was expected to shrink but stay positive — confirmed. The rule-only gate was uncertain — passed. The topology fingerprint was expected to fail on rule-only — confirmed (it ties its control).
