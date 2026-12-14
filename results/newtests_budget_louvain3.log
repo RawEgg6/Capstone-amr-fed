@@ -1,0 +1,2272 @@
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=24, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82456)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=82456)[0m   warnings.warn(
+[36m(ClientAppActor pid=82456)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=82456)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82457)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(ClientAppActor pid=82457)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82456)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82456)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82456)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82456)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82456)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82456)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 24 round(s) in 43.09s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      		round 9: 0.0
+[92mINFO [0m:      		round 10: 0.0
+[92mINFO [0m:      		round 11: 0.0
+[92mINFO [0m:      		round 12: 0.0
+[92mINFO [0m:      		round 13: 0.0
+[92mINFO [0m:      		round 14: 0.0
+[92mINFO [0m:      		round 15: 0.0
+[92mINFO [0m:      		round 16: 0.0
+[92mINFO [0m:      		round 17: 0.0
+[92mINFO [0m:      		round 18: 0.0
+[92mINFO [0m:      		round 19: 0.0
+[92mINFO [0m:      		round 20: 0.0
+[92mINFO [0m:      		round 21: 0.0
+[92mINFO [0m:      		round 22: 0.0
+[92mINFO [0m:      		round 23: 0.0
+[92mINFO [0m:      		round 24: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7631687810180722),
+[92mINFO [0m:      	           (2, 0.7886769469127255),
+[92mINFO [0m:      	           (3, 0.8065014181024887),
+[92mINFO [0m:      	           (4, 0.8092738723752398),
+[92mINFO [0m:      	           (5, 0.8153857333694594),
+[92mINFO [0m:      	           (6, 0.820227981322858),
+[92mINFO [0m:      	           (7, 0.8250532979607752),
+[92mINFO [0m:      	           (8, 0.8282490143068708),
+[92mINFO [0m:      	           (9, 0.8317127670102996),
+[92mINFO [0m:      	           (10, 0.8335326591485472),
+[92mINFO [0m:      	           (11, 0.8355434047247664),
+[92mINFO [0m:      	           (12, 0.8376576897545546),
+[92mINFO [0m:      	           (13, 0.8394506642347107),
+[92mINFO [0m:      	           (14, 0.8425621288560173),
+[92mINFO [0m:      	           (15, 0.8452913201352026),
+[92mINFO [0m:      	           (16, 0.8464380921802033),
+[92mINFO [0m:      	           (17, 0.8471444170650008),
+[92mINFO [0m:      	           (18, 0.8473835946439079),
+[92mINFO [0m:      	           (19, 0.8481826267355451),
+[92mINFO [0m:      	           (20, 0.8486236110875781),
+[92mINFO [0m:      	           (21, 0.849390113563081),
+[92mINFO [0m:      	           (22, 0.8503583443196796),
+[92mINFO [0m:      	           (23, 0.8510061745554266),
+[92mINFO [0m:      	           (24, 0.8512784994565633)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6344433261727063),
+[92mINFO [0m:      	              (2, 0.6786490124699218),
+[92mINFO [0m:      	              (3, 0.6840468625304893),
+[92mINFO [0m:      	              (4, 0.6849461532394373),
+[92mINFO [0m:      	              (5, 0.6885898093668693),
+[92mINFO [0m:      	              (6, 0.6178623761852383),
+[92mINFO [0m:      	              (7, 0.6709703025591114),
+[92mINFO [0m:      	              (8, 0.6280424228487352),
+[92mINFO [0m:      	              (9, 0.6665145676281543),
+[92mINFO [0m:      	              (10, 0.6929042083425432),
+[92mINFO [0m:      	              (11, 0.7101865665303161),
+[92mINFO [0m:      	              (12, 0.7122719963737373),
+[92mINFO [0m:      	              (13, 0.7109328654436029),
+[92mINFO [0m:      	              (14, 0.6812012526255898),
+[92mINFO [0m:      	              (15, 0.6529369607698058),
+[92mINFO [0m:      	              (16, 0.6727717295434097),
+[92mINFO [0m:      	              (17, 0.6914769918600826),
+[92mINFO [0m:      	              (18, 0.7196044431604354),
+[92mINFO [0m:      	              (19, 0.722496328372907),
+[92mINFO [0m:      	              (20, 0.7220010917526181),
+[92mINFO [0m:      	              (21, 0.7162976184674185),
+[92mINFO [0m:      	              (22, 0.6724822592199542),
+[92mINFO [0m:      	              (23, 0.6761364392113777),
+[92mINFO [0m:      	              (24, 0.6765174730423862)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=82457)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 14x across cluster][0m
+[36m(ClientAppActor pid=82457)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 14x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=24, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82513)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=82513)[0m   warnings.warn(
+[36m(ClientAppActor pid=82513)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=82513)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82517)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=82517)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82513)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82513)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82513)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82513)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82513)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82513)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 24 round(s) in 51.23s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      		round 9: 0.0
+[92mINFO [0m:      		round 10: 0.0
+[92mINFO [0m:      		round 11: 0.0
+[92mINFO [0m:      		round 12: 0.0
+[92mINFO [0m:      		round 13: 0.0
+[92mINFO [0m:      		round 14: 0.0
+[92mINFO [0m:      		round 15: 0.0
+[92mINFO [0m:      		round 16: 0.0
+[92mINFO [0m:      		round 17: 0.0
+[92mINFO [0m:      		round 18: 0.0
+[92mINFO [0m:      		round 19: 0.0
+[92mINFO [0m:      		round 20: 0.0
+[92mINFO [0m:      		round 21: 0.0
+[92mINFO [0m:      		round 22: 0.0
+[92mINFO [0m:      		round 23: 0.0
+[92mINFO [0m:      		round 24: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7330706001372157),
+[92mINFO [0m:      	           (2, 0.749059503616158),
+[92mINFO [0m:      	           (3, 0.7879382337534047),
+[92mINFO [0m:      	           (4, 0.7977473177971524),
+[92mINFO [0m:      	           (5, 0.8042233096772521),
+[92mINFO [0m:      	           (6, 0.8091916754193664),
+[92mINFO [0m:      	           (7, 0.813667849358112),
+[92mINFO [0m:      	           (8, 0.8162566281288077),
+[92mINFO [0m:      	           (9, 0.8198617702367047),
+[92mINFO [0m:      	           (10, 0.8236688216695821),
+[92mINFO [0m:      	           (11, 0.8270474086075827),
+[92mINFO [0m:      	           (12, 0.8309463552662729),
+[92mINFO [0m:      	           (13, 0.8342139730179791),
+[92mINFO [0m:      	           (14, 0.8365127245202975),
+[92mINFO [0m:      	           (15, 0.8384942912665657),
+[92mINFO [0m:      	           (16, 0.8403604631462768),
+[92mINFO [0m:      	           (17, 0.8423787581215415),
+[92mINFO [0m:      	           (18, 0.8438852171557302),
+[92mINFO [0m:      	           (19, 0.8456495334625767),
+[92mINFO [0m:      	           (20, 0.8464190729545834),
+[92mINFO [0m:      	           (21, 0.8471827901404734),
+[92mINFO [0m:      	           (22, 0.8466788511171297),
+[92mINFO [0m:      	           (23, 0.8461926912381503),
+[92mINFO [0m:      	           (24, 0.8479550490440053)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6142159091563019),
+[92mINFO [0m:      	              (2, 0.6299851119907439),
+[92mINFO [0m:      	              (3, 0.6689263288435475),
+[92mINFO [0m:      	              (4, 0.6717906908285282),
+[92mINFO [0m:      	              (5, 0.6674403105939167),
+[92mINFO [0m:      	              (6, 0.5918035209420649),
+[92mINFO [0m:      	              (7, 0.6712680172923071),
+[92mINFO [0m:      	              (8, 0.6840295431099729),
+[92mINFO [0m:      	              (9, 0.6927288655124734),
+[92mINFO [0m:      	              (10, 0.6951495940689084),
+[92mINFO [0m:      	              (11, 0.6960542679131001),
+[92mINFO [0m:      	              (12, 0.6226082788951101),
+[92mINFO [0m:      	              (13, 0.6613856389424918),
+[92mINFO [0m:      	              (14, 0.6433657562860671),
+[92mINFO [0m:      	              (15, 0.6585483854106263),
+[92mINFO [0m:      	              (16, 0.6657631165425312),
+[92mINFO [0m:      	              (17, 0.6690102655591937),
+[92mINFO [0m:      	              (18, 0.6742679267486068),
+[92mINFO [0m:      	              (19, 0.6709828845003154),
+[92mINFO [0m:      	              (20, 0.6660530206539821),
+[92mINFO [0m:      	              (21, 0.6713067792991431),
+[92mINFO [0m:      	              (22, 0.7044542223375027),
+[92mINFO [0m:      	              (23, 0.7180092583822184),
+[92mINFO [0m:      	              (24, 0.7057098229043799)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=82517)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 11x across cluster][0m
+[36m(ClientAppActor pid=82517)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 11x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=24, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82580)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=82580)[0m   warnings.warn(
+[36m(ClientAppActor pid=82580)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=82580)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82576)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=82576)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82580)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82580)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82580)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82580)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82580)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82580)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 24 round(s) in 42.03s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      		round 9: 0.0
+[92mINFO [0m:      		round 10: 0.0
+[92mINFO [0m:      		round 11: 0.0
+[92mINFO [0m:      		round 12: 0.0
+[92mINFO [0m:      		round 13: 0.0
+[92mINFO [0m:      		round 14: 0.0
+[92mINFO [0m:      		round 15: 0.0
+[92mINFO [0m:      		round 16: 0.0
+[92mINFO [0m:      		round 17: 0.0
+[92mINFO [0m:      		round 18: 0.0
+[92mINFO [0m:      		round 19: 0.0
+[92mINFO [0m:      		round 20: 0.0
+[92mINFO [0m:      		round 21: 0.0
+[92mINFO [0m:      		round 22: 0.0
+[92mINFO [0m:      		round 23: 0.0
+[92mINFO [0m:      		round 24: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7908288128916151),
+[92mINFO [0m:      	           (2, 0.814289928908954),
+[92mINFO [0m:      	           (3, 0.8164132301680812),
+[92mINFO [0m:      	           (4, 0.8164978476476373),
+[92mINFO [0m:      	           (5, 0.8217244862690134),
+[92mINFO [0m:      	           (6, 0.8251742601599437),
+[92mINFO [0m:      	           (7, 0.8284090403294184),
+[92mINFO [0m:      	           (8, 0.8314756921100375),
+[92mINFO [0m:      	           (9, 0.8346864100201096),
+[92mINFO [0m:      	           (10, 0.8378400111002546),
+[92mINFO [0m:      	           (11, 0.8407307227877863),
+[92mINFO [0m:      	           (12, 0.8429930521834891),
+[92mINFO [0m:      	           (13, 0.8455821731482736),
+[92mINFO [0m:      	           (14, 0.8472635047447454),
+[92mINFO [0m:      	           (15, 0.8495407600259526),
+[92mINFO [0m:      	           (16, 0.8499958259367217),
+[92mINFO [0m:      	           (17, 0.8491999366765594),
+[92mINFO [0m:      	           (18, 0.8506637123375815),
+[92mINFO [0m:      	           (19, 0.8511391641868249),
+[92mINFO [0m:      	           (20, 0.8515184766697914),
+[92mINFO [0m:      	           (21, 0.8522315283645573),
+[92mINFO [0m:      	           (22, 0.8534797788349431),
+[92mINFO [0m:      	           (23, 0.8538133549781308),
+[92mINFO [0m:      	           (24, 0.8550819360730192)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6740388822329667),
+[92mINFO [0m:      	              (2, 0.6908402352924533),
+[92mINFO [0m:      	              (3, 0.6944366829850015),
+[92mINFO [0m:      	              (4, 0.6938242932320747),
+[92mINFO [0m:      	              (5, 0.6951343537614153),
+[92mINFO [0m:      	              (6, 0.6129361078475111),
+[92mINFO [0m:      	              (7, 0.6718986283167008),
+[92mINFO [0m:      	              (8, 0.6421181561302031),
+[92mINFO [0m:      	              (9, 0.6380657014320694),
+[92mINFO [0m:      	              (10, 0.6450771629817338),
+[92mINFO [0m:      	              (11, 0.6738472778176334),
+[92mINFO [0m:      	              (12, 0.6691901827186383),
+[92mINFO [0m:      	              (13, 0.6814846826862607),
+[92mINFO [0m:      	              (14, 0.6616641651354027),
+[92mINFO [0m:      	              (15, 0.6571333863104434),
+[92mINFO [0m:      	              (16, 0.7065963896185491),
+[92mINFO [0m:      	              (17, 0.7243550381104262),
+[92mINFO [0m:      	              (18, 0.7149833108061164),
+[92mINFO [0m:      	              (19, 0.7197785374052293),
+[92mINFO [0m:      	              (20, 0.7236372042918263),
+[92mINFO [0m:      	              (21, 0.7221422679074346),
+[92mINFO [0m:      	              (22, 0.7201249309882217),
+[92mINFO [0m:      	              (23, 0.7207786777826428),
+[92mINFO [0m:      	              (24, 0.707832174038318)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=82576)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 11x across cluster][0m
+[36m(ClientAppActor pid=82576)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 11x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+
+########## budget_louvain3/0.03/long  seed=42 ##########
+budget_louvain3/0.03/long | 3 hospitals | patients each: [8661, 2494, 608]
+LOCAL-ONLY per-hospital macro-F1: [0.6682, 0.7017, 0.7538] | weighted avg = 0.6791 | AUROC = 0.8535
+LOCAL-ONLY (val-selected epoch+cutoff): [0.7272, 0.7398, 0.7607] | weighted avg = 0.7314 | worst = 0.7272 | epochs [96, 92, 100] | cutoffs [0.65, 0.6, 0.425]
+FEDAVG macro-F1 by round: [0.6344, 0.6786, 0.684, 0.6849, 0.6886, 0.6179, 0.671, 0.628, 0.6665, 0.6929, 0.7102, 0.7123, 0.7109, 0.6812, 0.6529, 0.6728, 0.6915, 0.7196, 0.7225, 0.722, 0.7163, 0.6725, 0.6761, 0.6765]
+FEDAVG AUROC by round:    [0.7632, 0.7887, 0.8065, 0.8093, 0.8154, 0.8202, 0.8251, 0.8282, 0.8317, 0.8335, 0.8355, 0.8377, 0.8395, 0.8426, 0.8453, 0.8464, 0.8471, 0.8474, 0.8482, 0.8486, 0.8494, 0.8504, 0.851, 0.8513]
+FEDERATED (val-selected round 23, cutoff 0.675): test F1 0.7286 (val 0.7269) | at 0.5: 0.6761 | final round, val cutoff 0.675: 0.7282 | worst-hospital 0.7268 | AUROC 0.8510061745554266
+FEDERATED (per-hospital cutoffs, val-selected round 23): test F1 0.7294 (val 0.7286) | worst-hospital 0.7268 | cutoffs [0.675, 0.65, 0.6]
+FEDAVG + FINE-TUNE (8 ep): [0.7265, 0.737, 0.7388] | weighted = 0.7288 | epochs [8, 6, 8] | cutoffs [0.55, 0.625, 0.475]
+
+=== Phase 3 comparison (budget_louvain3/0.03/long) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.7225 / 0.6765 | AUROC 0.8482
+  local-only (alone, weighted)   : 0.6791 | AUROC 0.8535
+  => FedAvg (best) BEATS local-only; MATCHES/beats pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8661 | 0.6682 -> 0.7198 | +0.0516
+    H1: n=  2494 | 0.7017 -> 0.7250 | +0.0233
+    H2: n=   608 | 0.7538 -> 0.7460 | -0.0078
+  worst-hospital: local 0.6682 -> FedAvg 0.7198 (+0.0516)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/long, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : 0.6791 +/- 0.0
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7294 +/- 0.0 | worst 0.7268 +/- 0.0 | fed+fine-tune 0.7288 +/- 0.0
+  FedAvg best-round      : 0.7225 +/- 0.0
+  FedAvg final           : 0.6765 +/- 0.0
+  gain (best-local)      : 0.0434 +/- 0.0
+  FedAvg-best vs pooled  : 0.0125
+  worst-hosp local       : 0.6682 +/- 0.0
+  worst-hosp FedAvg      : 0.7198 +/- 0.0
+  worst-hosp gain        : 0.0516 +/- 0.0
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): 0.7314 +/- 0.0  | worst 0.7272 +/- 0.0
+  federated  (val rd+cutoff): 0.7286 +/- 0.0  | worst 0.7268 +/- 0.0
+  federated  (val round, 0.5): 0.6761 +/- 0.0
+  federated  (final rd, val cutoff): 0.7282 +/- 0.0
+  gain (val-fed - val-local): -0.0028 +/- 0.0
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : 0.8535 +/- 0.0
+  FedAvg (best) AUROC    : 0.8482 +/- 0.0
+
+########## budget_louvain3/0.03/long  seed=43 ##########
+budget_louvain3/0.03/long | 3 hospitals | patients each: [8620, 2491, 652]
+LOCAL-ONLY per-hospital macro-F1: [0.6854, 0.6999, 0.7356] | weighted avg = 0.6908 | AUROC = 0.8513
+LOCAL-ONLY (val-selected epoch+cutoff): [0.7272, 0.7232, 0.7165] | weighted avg = 0.7260 | worst = 0.7165 | epochs [104, 104, 84] | cutoffs [0.7, 0.65, 0.6]
+FEDAVG macro-F1 by round: [0.6142, 0.63, 0.6689, 0.6718, 0.6674, 0.5918, 0.6713, 0.684, 0.6927, 0.6951, 0.6961, 0.6226, 0.6614, 0.6434, 0.6585, 0.6658, 0.669, 0.6743, 0.671, 0.6661, 0.6713, 0.7045, 0.718, 0.7057]
+FEDAVG AUROC by round:    [0.7331, 0.7491, 0.7879, 0.7977, 0.8042, 0.8092, 0.8137, 0.8163, 0.8199, 0.8237, 0.827, 0.8309, 0.8342, 0.8365, 0.8385, 0.8404, 0.8424, 0.8439, 0.8456, 0.8464, 0.8472, 0.8467, 0.8462, 0.848]
+FEDERATED (val-selected round 24, cutoff 0.625): test F1 0.7215 (val 0.7090) | at 0.5: 0.7057 | final round, val cutoff 0.625: 0.7215 | worst-hospital 0.7205 | AUROC 0.8479550490440053
+FEDERATED (per-hospital cutoffs, val-selected round 24): test F1 0.7235 (val 0.7100) | worst-hospital 0.7219 | cutoffs [0.675, 0.625, 0.475]
+FEDAVG + FINE-TUNE (8 ep): [0.7256, 0.7219, 0.7364] | weighted = 0.7260 | epochs [4, 0, 8] | cutoffs [0.675, 0.625, 0.525]
+
+=== Phase 3 comparison (budget_louvain3/0.03/long) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.718 / 0.7057 | AUROC 0.8462
+  local-only (alone, weighted)   : 0.6908 | AUROC 0.8513
+  => FedAvg (best) BEATS local-only; MATCHES/beats pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8620 | 0.6854 -> 0.7159 | +0.0305
+    H1: n=  2491 | 0.6999 -> 0.7227 | +0.0228
+    H2: n=   652 | 0.7356 -> 0.7340 | -0.0016
+  worst-hospital: local 0.6854 -> FedAvg 0.7159 (+0.0305)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/long, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : 0.6908 +/- 0.0
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7235 +/- 0.0 | worst 0.7219 +/- 0.0 | fed+fine-tune 0.726 +/- 0.0
+  FedAvg best-round      : 0.718 +/- 0.0
+  FedAvg final           : 0.7057 +/- 0.0
+  gain (best-local)      : 0.0272 +/- 0.0
+  FedAvg-best vs pooled  : 0.008
+  worst-hosp local       : 0.6854 +/- 0.0
+  worst-hosp FedAvg      : 0.7159 +/- 0.0
+  worst-hosp gain        : 0.0305 +/- 0.0
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): 0.726 +/- 0.0  | worst 0.7165 +/- 0.0
+  federated  (val rd+cutoff): 0.7215 +/- 0.0  | worst 0.7205 +/- 0.0
+  federated  (val round, 0.5): 0.7057 +/- 0.0
+  federated  (final rd, val cutoff): 0.7215 +/- 0.0
+  gain (val-fed - val-local): -0.0045 +/- 0.0
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : 0.8513 +/- 0.0
+  FedAvg (best) AUROC    : 0.8462 +/- 0.0
+
+########## budget_louvain3/0.03/long  seed=44 ##########
+budget_louvain3/0.03/long | 3 hospitals | patients each: [8241, 1029, 2492]
+LOCAL-ONLY per-hospital macro-F1: [0.6732, 0.7754, 0.7045] | weighted avg = 0.6873 | AUROC = 0.8594
+LOCAL-ONLY (val-selected epoch+cutoff): [0.7266, 0.7639, 0.7381] | weighted avg = 0.7318 | worst = 0.7266 | epochs [104, 104, 92] | cutoffs [0.7, 0.725, 0.65]
+FEDAVG macro-F1 by round: [0.674, 0.6908, 0.6944, 0.6938, 0.6951, 0.6129, 0.6719, 0.6421, 0.6381, 0.6451, 0.6738, 0.6692, 0.6815, 0.6617, 0.6571, 0.7066, 0.7244, 0.715, 0.7198, 0.7236, 0.7221, 0.7201, 0.7208, 0.7078]
+FEDAVG AUROC by round:    [0.7908, 0.8143, 0.8164, 0.8165, 0.8217, 0.8252, 0.8284, 0.8315, 0.8347, 0.8378, 0.8407, 0.843, 0.8456, 0.8473, 0.8495, 0.85, 0.8492, 0.8507, 0.8511, 0.8515, 0.8522, 0.8535, 0.8538, 0.8551]
+FEDERATED (val-selected round 22, cutoff 0.625): test F1 0.7315 (val 0.7542) | at 0.5: 0.7201 | final round, val cutoff 0.650: 0.7305 | worst-hospital 0.7242 | AUROC 0.8534797788349431
+FEDERATED (per-hospital cutoffs, val-selected round 22): test F1 0.7314 (val 0.7580) | worst-hospital 0.716 | cutoffs [0.65, 0.625, 0.525]
+FEDAVG + FINE-TUNE (8 ep): [0.7288, 0.776, 0.7345] | weighted = 0.7344 | epochs [8, 4, 8] | cutoffs [0.7, 0.675, 0.65]
+
+=== Phase 3 comparison (budget_louvain3/0.03/long) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.7244 / 0.7078 | AUROC 0.8492
+  local-only (alone, weighted)   : 0.6873 | AUROC 0.8594
+  => FedAvg (best) BEATS local-only; MATCHES/beats pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8241 | 0.6732 -> 0.7196 | +0.0464
+    H1: n=  1029 | 0.7754 -> 0.7710 | -0.0044
+    H2: n=  2492 | 0.7045 -> 0.7130 | +0.0085
+  worst-hospital: local 0.6732 -> FedAvg 0.7130 (+0.0398)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/long, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : 0.6873 +/- 0.0
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7314 +/- 0.0 | worst 0.716 +/- 0.0 | fed+fine-tune 0.7344 +/- 0.0
+  FedAvg best-round      : 0.7244 +/- 0.0
+  FedAvg final           : 0.7078 +/- 0.0
+  gain (best-local)      : 0.0371 +/- 0.0
+  FedAvg-best vs pooled  : 0.0144
+  worst-hosp local       : 0.6732 +/- 0.0
+  worst-hosp FedAvg      : 0.713 +/- 0.0/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=24, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82649)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=82649)[0m   warnings.warn(
+[36m(ClientAppActor pid=82649)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=82649)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82654)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=82654)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82650)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82650)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82649)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82649)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82649)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82649)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 24 round(s) in 42.90s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      		round 9: 0.0
+[92mINFO [0m:      		round 10: 0.0
+[92mINFO [0m:      		round 11: 0.0
+[92mINFO [0m:      		round 12: 0.0
+[92mINFO [0m:      		round 13: 0.0
+[92mINFO [0m:      		round 14: 0.0
+[92mINFO [0m:      		round 15: 0.0
+[92mINFO [0m:      		round 16: 0.0
+[92mINFO [0m:      		round 17: 0.0
+[92mINFO [0m:      		round 18: 0.0
+[92mINFO [0m:      		round 19: 0.0
+[92mINFO [0m:      		round 20: 0.0
+[92mINFO [0m:      		round 21: 0.0
+[92mINFO [0m:      		round 22: 0.0
+[92mINFO [0m:      		round 23: 0.0
+[92mINFO [0m:      		round 24: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7876754884757273),
+[92mINFO [0m:      	           (2, 0.7924821296930709),
+[92mINFO [0m:      	           (3, 0.7969044672159595),
+[92mINFO [0m:      	           (4, 0.8010438400007268),
+[92mINFO [0m:      	           (5, 0.808553440780132),
+[92mINFO [0m:      	           (6, 0.8143775798582754),
+[92mINFO [0m:      	           (7, 0.8204644274206985),
+[92mINFO [0m:      	           (8, 0.8241977438152015),
+[92mINFO [0m:      	           (9, 0.8274663739155678),
+[92mINFO [0m:      	           (10, 0.8305808819586007),
+[92mINFO [0m:      	           (11, 0.8336879518672242),
+[92mINFO [0m:      	           (12, 0.8363756185798787),
+[92mINFO [0m:      	           (13, 0.8387256756469045),
+[92mINFO [0m:      	           (14, 0.8415106990893827),
+[92mINFO [0m:      	           (15, 0.8431299074722725),
+[92mINFO [0m:      	           (16, 0.8457850740864137),
+[92mINFO [0m:      	           (17, 0.8474959167795802),
+[92mINFO [0m:      	           (18, 0.8485366555993267),
+[92mINFO [0m:      	           (19, 0.8479515219582785),
+[92mINFO [0m:      	           (20, 0.8499451726302156),
+[92mINFO [0m:      	           (21, 0.8501815832249732),
+[92mINFO [0m:      	           (22, 0.8509541866248184),
+[92mINFO [0m:      	           (23, 0.8513318006622389),
+[92mINFO [0m:      	           (24, 0.851803859364814)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6777154089465552),
+[92mINFO [0m:      	              (2, 0.682831793171435),
+[92mINFO [0m:      	              (3, 0.6855928569500647),
+[92mINFO [0m:      	              (4, 0.687996172735989),
+[92mINFO [0m:      	              (5, 0.6932820254932388),
+[92mINFO [0m:      	              (6, 0.6833315814066824),
+[92mINFO [0m:      	              (7, 0.5764646820003259),
+[92mINFO [0m:      	              (8, 0.6237552208365074),
+[92mINFO [0m:      	              (9, 0.58843634432334),
+[92mINFO [0m:      	              (10, 0.6131243542741134),
+[92mINFO [0m:      	              (11, 0.6410837863561718),
+[92mINFO [0m:      	              (12, 0.6850195411666674),
+[92mINFO [0m:      	              (13, 0.7143000594588877),
+[92mINFO [0m:      	              (14, 0.7030089259924154),
+[92mINFO [0m:      	              (15, 0.6698986839848432),
+[92mINFO [0m:      	              (16, 0.656249952600474),
+[92mINFO [0m:      	              (17, 0.659983284035236),
+[92mINFO [0m:      	              (18, 0.6813558641339823),
+[92mINFO [0m:      	              (19, 0.7222222096496556),
+[92mINFO [0m:      	              (20, 0.6997755712166321),
+[92mINFO [0m:      	              (21, 0.6586779505392528),
+[92mINFO [0m:      	              (22, 0.6498971314484178),
+[92mINFO [0m:      	              (23, 0.6500688782590344),
+[92mINFO [0m:      	              (24, 0.6728019222649014)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=82654)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 14x across cluster][0m
+[36m(ClientAppActor pid=82654)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 14x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=24, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82701)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=82701)[0m   warnings.warn(
+[36m(ClientAppActor pid=82701)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=82701)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82703)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=82703)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82701)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 24x across cluster][0m
+[36m(ClientAppActor pid=82701)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 24x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82701)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=82701)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82701)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82701)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 24 round(s) in 33.60s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      		round 9: 0.0
+[92mINFO [0m:      		round 10: 0.0
+[92mINFO [0m:      		round 11: 0.0
+[92mINFO [0m:      		round 12: 0.0
+[92mINFO [0m:      		round 13: 0.0
+[92mINFO [0m:      		round 14: 0.0
+[92mINFO [0m:      		round 15: 0.0
+[92mINFO [0m:      		round 16: 0.0
+[92mINFO [0m:      		round 17: 0.0
+[92mINFO [0m:      		round 18: 0.0
+[92mINFO [0m:      		round 19: 0.0
+[92mINFO [0m:      		round 20: 0.0
+[92mINFO [0m:      		round 21: 0.0
+[92mINFO [0m:      		round 22: 0.0
+[92mINFO [0m:      		round 23: 0.0
+[92mINFO [0m:      		round 24: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7748425363854263),
+[92mINFO [0m:      	           (2, 0.8079323014540447),
+[92mINFO [0m:      	           (3, 0.8099037060948124),
+[92mINFO [0m:      	           (4, 0.808140887659444),
+[92mINFO [0m:      	           (5, 0.81479960519123),
+[92mINFO [0m:      	           (6, 0.8190188903581714),
+[92mINFO [0m:      	           (7, 0.8227259529988947),
+[92mINFO [0m:      	           (8, 0.8262161479724321),
+[92mINFO [0m:      	           (9, 0.8285007283386765),
+[92mINFO [0m:      	           (10, 0.832584598295),
+[92mINFO [0m:      	           (11, 0.8353126962865897),
+[92mINFO [0m:      	           (12, 0.8372046171127678),
+[92mINFO [0m:      	           (13, 0.8374699848508804),
+[92mINFO [0m:      	           (14, 0.8390963320743124),
+[92mINFO [0m:      	           (15, 0.8399880591267317),
+[92mINFO [0m:      	           (16, 0.8414768242982062),
+[92mINFO [0m:      	           (17, 0.8436289257518323),
+[92mINFO [0m:      	           (18, 0.8457957727018951),
+[92mINFO [0m:      	           (19, 0.8461166668589282),
+[92mINFO [0m:      	           (20, 0.8464510647134779),
+[92mINFO [0m:      	           (21, 0.8472564243675925),
+[92mINFO [0m:      	           (22, 0.8477246339572685),
+[92mINFO [0m:      	           (23, 0.8477283241353479),
+[92mINFO [0m:      	           (24, 0.8481200117140341)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6489464485161086),
+[92mINFO [0m:      	              (2, 0.6847191031522608),
+[92mINFO [0m:      	              (3, 0.6840403958833856),
+[92mINFO [0m:      	              (4, 0.685412571242687),
+[92mINFO [0m:      	              (5, 0.5691362569373127),
+[92mINFO [0m:      	              (6, 0.6777598115361765),
+[92mINFO [0m:      	              (7, 0.6148619678009369),
+[92mINFO [0m:      	              (8, 0.6699845917823622),
+[92mINFO [0m:      	              (9, 0.6852011106569342),
+[92mINFO [0m:      	              (10, 0.6639552426483601),
+[92mINFO [0m:      	              (11, 0.6239738459045024),
+[92mINFO [0m:      	              (12, 0.6926182595722121),
+[92mINFO [0m:      	              (13, 0.7120975044201345),
+[92mINFO [0m:      	              (14, 0.7117298696477499),
+[92mINFO [0m:      	              (15, 0.7138586095597548),
+[92mINFO [0m:      	              (16, 0.7133117285796462),
+[92mINFO [0m:      	              (17, 0.7008817423807845),
+[92mINFO [0m:      	              (18, 0.6650823576613075),
+[92mINFO [0m:      	              (19, 0.6864418357755835),
+[92mINFO [0m:      	              (20, 0.6947466194757471),
+[92mINFO [0m:      	              (21, 0.6914173552527738),
+[92mINFO [0m:      	              (22, 0.6761049192048801),
+[92mINFO [0m:      	              (23, 0.6655956112454601),
+[92mINFO [0m:      	              (24, 0.695684005876472)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=82703)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 8x across cluster][0m
+[36m(ClientAppActor pid=82703)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 8x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82911)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=82911)[0m   warnings.warn(
+[36m(ClientAppActor pid=82911)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=82911)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82905)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=82905)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=82911)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=82911)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 8 round(s) in 20.26s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7631687804864693),
+[92mINFO [0m:      	           (2, 0.7886768856649831),
+[92mINFO [0m:      	           (3, 0.806502005489853),
+[92mINFO [0m:      	           (4, 0.8092773441007088),
+[92mINFO [0m:      	           (5, 0.815429109712795),
+[92mINFO [0m:      	           (6, 0.8202825946238987),
+[92mINFO [0m:      	           (7, 0.8250718552829533),
+[92mINFO [0m:      	           (8, 0.8281980233071726)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6344433261727063),
+[92mINFO [0m:      	              (2, 0.6786432143133884),
+[92mINFO [0m:      	              (3, 0.6840468625304893),
+[92mINFO [0m:      	              (4, 0.6849389085548466),
+[92mINFO [0m:      	              (5, 0.6882229526925568),
+[92mINFO [0m:      	              (6, 0.6209698869633754),
+[92mINFO [0m:      	              (7, 0.6719716986343575),
+[92mINFO [0m:      	              (8, 0.6301511386097151)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=82905)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=82905)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 2x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+
+  worst-hosp gain        : 0.0398 +/- 0.0
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): 0.7318 +/- 0.0  | worst 0.7266 +/- 0.0
+  federated  (val rd+cutoff): 0.7315 +/- 0.0  | worst 0.7242 +/- 0.0
+  federated  (val round, 0.5): 0.7201 +/- 0.0
+  federated  (final rd, val cutoff): 0.7305 +/- 0.0
+  gain (val-fed - val-local): -0.0003 +/- 0.0
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : 0.8594 +/- 0.0
+  FedAvg (best) AUROC    : 0.8492 +/- 0.0
+
+########## budget_louvain3/0.03/long  seed=45 ##########
+budget_louvain3/0.03/long | 3 hospitals | patients each: [8620, 2491, 652]
+LOCAL-ONLY per-hospital macro-F1: [0.6815, 0.714, 0.7654] | weighted avg = 0.6923 | AUROC = 0.8522
+LOCAL-ONLY (val-selected epoch+cutoff): [0.7185, 0.7256, 0.7426] | weighted avg = 0.7213 | worst = 0.7185 | epochs [96, 56, 80] | cutoffs [0.6, 0.65, 0.675]
+FEDAVG macro-F1 by round: [0.6777, 0.6828, 0.6856, 0.688, 0.6933, 0.6833, 0.5765, 0.6238, 0.5884, 0.6131, 0.6411, 0.685, 0.7143, 0.703, 0.6699, 0.6562, 0.66, 0.6814, 0.7222, 0.6998, 0.6587, 0.6499, 0.6501, 0.6728]
+FEDAVG AUROC by round:    [0.7877, 0.7925, 0.7969, 0.801, 0.8086, 0.8144, 0.8205, 0.8242, 0.8275, 0.8306, 0.8337, 0.8364, 0.8387, 0.8415, 0.8431, 0.8458, 0.8475, 0.8485, 0.848, 0.8499, 0.8502, 0.851, 0.8513, 0.8518]
+FEDERATED (val-selected round 21, cutoff 0.675): test F1 0.7211 (val 0.7039) | at 0.5: 0.6587 | final round, val cutoff 0.700: 0.7256 | worst-hospital 0.7158 | AUROC 0.8501815832249732
+FEDERATED (per-hospital cutoffs, val-selected round 21): test F1 0.7285 (val 0.7079) | worst-hospital 0.7251 | cutoffs [0.75, 0.725, 0.6]
+FEDAVG + FINE-TUNE (8 ep): [0.7248, 0.7294, 0.7659] | weighted = 0.7287 | epochs [8, 6, 4] | cutoffs [0.65, 0.725, 0.575]
+
+=== Phase 3 comparison (budget_louvain3/0.03/long) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.7222 / 0.6728 | AUROC 0.848
+  local-only (alone, weighted)   : 0.6923 | AUROC 0.8522
+  => FedAvg (best) BEATS local-only; MATCHES/beats pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8620 | 0.6815 -> 0.7183 | +0.0368
+    H1: n=  2491 | 0.7140 -> 0.7331 | +0.0191
+    H2: n=   652 | 0.7654 -> 0.7448 | -0.0206
+  worst-hospital: local 0.6815 -> FedAvg 0.7183 (+0.0368)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/long, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : 0.6923 +/- 0.0
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7285 +/- 0.0 | worst 0.7251 +/- 0.0 | fed+fine-tune 0.7287 +/- 0.0
+  FedAvg best-round      : 0.7222 +/- 0.0
+  FedAvg final           : 0.6728 +/- 0.0
+  gain (best-local)      : 0.0299 +/- 0.0
+  FedAvg-best vs pooled  : 0.0122
+  worst-hosp local       : 0.6815 +/- 0.0
+  worst-hosp FedAvg      : 0.7183 +/- 0.0
+  worst-hosp gain        : 0.0368 +/- 0.0
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): 0.7213 +/- 0.0  | worst 0.7185 +/- 0.0
+  federated  (val rd+cutoff): 0.7211 +/- 0.0  | worst 0.7158 +/- 0.0
+  federated  (val round, 0.5): 0.6587 +/- 0.0
+  federated  (final rd, val cutoff): 0.7256 +/- 0.0
+  gain (val-fed - val-local): -0.0002 +/- 0.0
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : 0.8522 +/- 0.0
+  FedAvg (best) AUROC    : 0.848 +/- 0.0
+
+########## budget_louvain3/0.03/long  seed=46 ##########
+budget_louvain3/0.03/long | 3 hospitals | patients each: [8661, 2494, 608]
+LOCAL-ONLY per-hospital macro-F1: [0.706, 0.7107, 0.7162] | weighted avg = 0.7074 | AUROC = 0.8495
+LOCAL-ONLY (val-selected epoch+cutoff): [0.7236, 0.7227, 0.7372] | weighted avg = 0.7245 | worst = 0.7227 | epochs [104, 100, 104] | cutoffs [0.675, 0.65, 0.65]
+FEDAVG macro-F1 by round: [0.6489, 0.6847, 0.684, 0.6854, 0.5691, 0.6778, 0.6149, 0.67, 0.6852, 0.664, 0.624, 0.6926, 0.7121, 0.7117, 0.7139, 0.7133, 0.7009, 0.6651, 0.6864, 0.6947, 0.6914, 0.6761, 0.6656, 0.6957]
+FEDAVG AUROC by round:    [0.7748, 0.8079, 0.8099, 0.8081, 0.8148, 0.819, 0.8227, 0.8262, 0.8285, 0.8326, 0.8353, 0.8372, 0.8375, 0.8391, 0.84, 0.8415, 0.8436, 0.8458, 0.8461, 0.8465, 0.8473, 0.8477, 0.8477, 0.8481]
+FEDERATED (val-selected round 19, cutoff 0.650): test F1 0.7202 (val 0.7242) | at 0.5: 0.6864 | final round, val cutoff 0.650: 0.7226 | worst-hospital 0.7193 | AUROC 0.8461166668589282
+FEDERATED (per-hospital cutoffs, val-selected round 19): test F1 0.7181 (val 0.7257) | worst-hospital 0.7133 | cutoffs [0.65, 0.575, 0.675]
+FEDAVG + FINE-TUNE (8 ep): [0.7236, 0.7255, 0.7346] | weighted = 0.7247 | epochs [6, 0, 8] | cutoffs [0.725, 0.6, 0.55]
+
+=== Phase 3 comparison (budget_louvain3/0.03/long) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.7139 / 0.6957 | AUROC 0.84
+  local-only (alone, weighted)   : 0.7074 | AUROC 0.8495
+  => FedAvg (best) BEATS local-only; MATCHES/beats pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8661 | 0.7060 -> 0.7139 | +0.0079
+    H1: n=  2494 | 0.7107 -> 0.7152 | +0.0045
+    H2: n=   608 | 0.7162 -> 0.7109 | -0.0053
+  worst-hospital: local 0.7060 -> FedAvg 0.7109 (+0.0049)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/long, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : 0.7074 +/- 0.0
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7181 +/- 0.0 | worst 0.7133 +/- 0.0 | fed+fine-tune 0.7247 +/- 0.0
+  FedAvg best-round      : 0.7139 +/- 0.0
+  FedAvg final           : 0.6957 +/- 0.0
+  gain (best-local)      : 0.0065 +/- 0.0
+  FedAvg-best vs pooled  : 0.0039
+  worst-hosp local       : 0.706 +/- 0.0
+  worst-hosp FedAvg      : 0.7109 +/- 0.0
+  worst-hosp gain        : 0.0049 +/- 0.0
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): 0.7245 +/- 0.0  | worst 0.7227 +/- 0.0
+  federated  (val rd+cutoff): 0.7202 +/- 0.0  | worst 0.7193 +/- 0.0
+  federated  (val round, 0.5): 0.6864 +/- 0.0
+  federated  (final rd, val cutoff): 0.7226 +/- 0.0
+  gain (val-fed - val-local): -0.0043 +/- 0.0
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : 0.8495 +/- 0.0
+  FedAvg (best) AUROC    : 0.84 +/- 0.0
+checkpoint saved after long
+
+########## budget_louvain3/0.03/ft8  seed=42 ##########
+budget_louvain3/0.03/ft8 | 3 hospitals | patients each: [8661, 2494, 608]
+FEDAVG macro-F1 by round: [0.6344, 0.6786, 0.684, 0.6849, 0.6882, 0.621, 0.672, 0.6302]
+FEDAVG AUROC by round:    [0.7632, 0.7887, 0.8065, 0.8093, 0.8154, 0.8203, 0.8251, 0.8282]
+FEDERATED (val-selected round 8, cutoff 0.675): test F1 0.7045 (val 0.7014) | at 0.5: 0.6302 | final round, val cutoff 0.675: 0.7045 | worst-hospital 0.6806 | AUROC 0.8281980233071726
+FEDERATED (per-hospital cutoffs, val-selected round 8): test F1 0.7019 (val 0.7067) | worst-hospital 0.6289 | cutoffs [0.675, 0.775, 0.4]
+FEDAVG + FINE-TUNE (8 ep): [0.7102, 0.7138, 0.6938] | weighted = 0.7093 | epochs [4, 8, 8] | cutoffs [0.65, 0.625, 0.475]
+
+=== Phase 3 comparison (budget_louvain3/0.03/ft8) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.6882 / 0.6302 | AUROC 0.8154
+  local-only (alone, weighted)   : nan | AUROC nan
+  => FedAvg (best) does NOT beat local-only; below pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8661 | nan -> 0.6911 | +nan
+    H1: n=  2494 | nan -> 0.6589 | +nan
+    H2: n=   608 | nan -> 0.7046 | +nan
+  worst-hospital: local nan -> FedAvg 0.6589 (+nan)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/ft8, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : None +/- None
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7019 +/- 0.0 | worst 0.6289 +/- 0.0 | fed+fine-tune 0.7093 +/- 0.0
+  FedAvg best-round      : 0.6882 +/- 0.0
+  FedAvg final           : 0.6302 +/- 0.0
+  gain (best-local)      : None +/- None
+  FedAvg-best vs pooled  : -0.0218
+  worst-hosp local       : None +/- None
+  worst-hosp FedAvg      : 0.6589 +/- 0.0[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83009)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=83009)[0m   warnings.warn(
+[36m(ClientAppActor pid=83009)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=83009)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83012)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=83012)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 8 round(s) in 18.04s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.733070596118693),
+[92mINFO [0m:      	           (2, 0.749059358115808),
+[92mINFO [0m:      	           (3, 0.7879404027147908),
+[92mINFO [0m:      	           (4, 0.797739169311805),
+[92mINFO [0m:      	           (5, 0.8042288151182271),
+[92mINFO [0m:      	           (6, 0.8091858561752977),
+[92mINFO [0m:      	           (7, 0.8136621003396148),
+[92mINFO [0m:      	           (8, 0.8162770661769553)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6142159091563019),
+[92mINFO [0m:      	              (2, 0.6299851119907439),
+[92mINFO [0m:      	              (3, 0.6689060153616483),
+[92mINFO [0m:      	              (4, 0.6717761793768152),
+[92mINFO [0m:      	              (5, 0.6673882913539394),
+[92mINFO [0m:      	              (6, 0.5918437710377411),
+[92mINFO [0m:      	              (7, 0.6712429615185148),
+[92mINFO [0m:      	              (8, 0.6841165334556765)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=83012)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 23x across cluster][0m
+[36m(ClientAppActor pid=83012)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 23x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83056)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=83056)[0m   warnings.warn(
+[36m(ClientAppActor pid=83056)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=83056)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83055)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=83055)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83056)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=83056)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 8 round(s) in 18.30s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7908288174176411),
+[92mINFO [0m:      	           (2, 0.8142899343032952),
+[92mINFO [0m:      	           (3, 0.8164132297852041),
+[92mINFO [0m:      	           (4, 0.8164978660520521),
+[92mINFO [0m:      	           (5, 0.8217246221998892),
+[92mINFO [0m:      	           (6, 0.8251752720705564),
+[92mINFO [0m:      	           (7, 0.8284131432473637),
+[92mINFO [0m:      	           (8, 0.8314811185077866)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6740388822329667),
+[92mINFO [0m:      	              (2, 0.6908402352924533),
+[92mINFO [0m:      	              (3, 0.6944366829850015),
+[92mINFO [0m:      	              (4, 0.6938242932320747),
+[92mINFO [0m:      	              (5, 0.6951306484532505),
+[92mINFO [0m:      	              (6, 0.612960975939556),
+[92mINFO [0m:      	              (7, 0.6719145776081722),
+[92mINFO [0m:      	              (8, 0.6422898510569457)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=83055)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=83055)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 2x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83098)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=83098)[0m   warnings.warn(
+[36m(ClientAppActor pid=83098)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=83098)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83099)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=83099)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83098)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 21x across cluster][0m
+[36m(ClientAppActor pid=83098)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 21x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 8 round(s) in 18.00s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7876754884757273),
+[92mINFO [0m:      	           (2, 0.7924821296930709),
+[92mINFO [0m:      	           (3, 0.7969044672159595),
+[92mINFO [0m:      	           (4, 0.8010438408546829),
+[92mINFO [0m:      	           (5, 0.808553481995412),
+[92mINFO [0m:      	           (6, 0.8143775868413348),
+[92mINFO [0m:      	           (7, 0.8204654628899876),
+[92mINFO [0m:      	           (8, 0.8242013066665751)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6777154089465552),
+[92mINFO [0m:      	              (2, 0.682831793171435),
+[92mINFO [0m:      	              (3, 0.6855928569500647),
+[92mINFO [0m:      	              (4, 0.687996172735989),
+[92mINFO [0m:      	              (5, 0.6932820254932388),
+[92mINFO [0m:      	              (6, 0.6833315814066824),
+[92mINFO [0m:      	              (7, 0.5766460982720238),
+[92mINFO [0m:      	              (8, 0.6238030544582011)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=83099)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=83099)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 2x across cluster][0m
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83158)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[36m(ClientAppActor pid=83158)[0m   warnings.warn(
+[36m(ClientAppActor pid=83158)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+[36m(ClientAppActor pid=83158)[0m   return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83159)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=83159)[0m   warnings.warn([32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=83158)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 18x across cluster][0m
+[36m(ClientAppActor pid=83158)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 18x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 8 round(s) in 20.38s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 0.0
+[92mINFO [0m:      		round 2: 0.0
+[92mINFO [0m:      		round 3: 0.0
+[92mINFO [0m:      		round 4: 0.0
+[92mINFO [0m:      		round 5: 0.0
+[92mINFO [0m:      		round 6: 0.0
+[92mINFO [0m:      		round 7: 0.0
+[92mINFO [0m:      		round 8: 0.0
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'auroc': [(1, 0.7748425363854263),
+[92mINFO [0m:      	           (2, 0.8079322972105328),
+[92mINFO [0m:      	           (3, 0.8099037128186845),
+[92mINFO [0m:      	           (4, 0.8081408915527831),
+[92mINFO [0m:      	           (5, 0.8147996043082263),
+[92mINFO [0m:      	           (6, 0.8190188888761344),
+[92mINFO [0m:      	           (7, 0.8227259471384695),
+[92mINFO [0m:      	           (8, 0.8262161401855699)],
+[92mINFO [0m:      	 'macro_f1': [(1, 0.6489464485161086),
+[92mINFO [0m:      	              (2, 0.6847191031522608),
+[92mINFO [0m:      	              (3, 0.6840403958833856),
+[92mINFO [0m:      	              (4, 0.685412571242687),
+[92mINFO [0m:      	              (5, 0.5691362569373127),
+[92mINFO [0m:      	              (6, 0.6777598115361765),
+[92mINFO [0m:      	              (7, 0.6148619678009369),
+[92mINFO [0m:      	              (8, 0.6699845917823622)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=83159)[0m /Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.[32m [repeated 5x across cluster][0m
+[36m(ClientAppActor pid=83159)[0m   return typing._eval_type(value, _globals, None)  # type: ignore[32m [repeated 5x across cluster][0m
+
+  worst-hosp gain        : nan +/- nan
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): None +/- None  | worst None +/- None
+  federated  (val rd+cutoff): 0.7045 +/- 0.0  | worst 0.6806 +/- 0.0
+  federated  (val round, 0.5): 0.6302 +/- 0.0
+  federated  (final rd, val cutoff): 0.7045 +/- 0.0
+  gain (val-fed - val-local): None +/- None
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : None +/- None
+  FedAvg (best) AUROC    : 0.8154 +/- 0.0
+
+########## budget_louvain3/0.03/ft8  seed=43 ##########
+budget_louvain3/0.03/ft8 | 3 hospitals | patients each: [8620, 2491, 652]
+FEDAVG macro-F1 by round: [0.6142, 0.63, 0.6689, 0.6718, 0.6674, 0.5918, 0.6712, 0.6841]
+FEDAVG AUROC by round:    [0.7331, 0.7491, 0.7879, 0.7977, 0.8042, 0.8092, 0.8137, 0.8163]
+FEDERATED (val-selected round 8, cutoff 0.525): test F1 0.6871 (val 0.6753) | at 0.5: 0.6841 | final round, val cutoff 0.525: 0.6871 | worst-hospital 0.6741 | AUROC 0.8162770661769553
+FEDERATED (per-hospital cutoffs, val-selected round 8): test F1 0.6893 (val 0.6777) | worst-hospital 0.6832 | cutoffs [0.525, 0.6, 0.575]
+FEDAVG + FINE-TUNE (8 ep): [0.692, 0.7026, 0.6998] | weighted = 0.6937 | epochs [4, 6, 8] | cutoffs [0.7, 0.55, 0.6]
+
+=== Phase 3 comparison (budget_louvain3/0.03/ft8) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.6841 / 0.6841 | AUROC 0.8163
+  local-only (alone, weighted)   : nan | AUROC nan
+  => FedAvg (best) does NOT beat local-only; below pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8620 | nan -> 0.6869 | +nan
+    H1: n=  2491 | nan -> 0.6644 | +nan
+    H2: n=   652 | nan -> 0.6823 | +nan
+  worst-hospital: local nan -> FedAvg 0.6644 (+nan)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/ft8, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : None +/- None
+  PER-HOSPITAL CUTOFFS (primary): federated 0.6893 +/- 0.0 | worst 0.6832 +/- 0.0 | fed+fine-tune 0.6937 +/- 0.0
+  FedAvg best-round      : 0.6841 +/- 0.0
+  FedAvg final           : 0.6841 +/- 0.0
+  gain (best-local)      : None +/- None
+  FedAvg-best vs pooled  : -0.0259
+  worst-hosp local       : None +/- None
+  worst-hosp FedAvg      : 0.6644 +/- 0.0
+  worst-hosp gain        : nan +/- nan
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): None +/- None  | worst None +/- None
+  federated  (val rd+cutoff): 0.6871 +/- 0.0  | worst 0.6741 +/- 0.0
+  federated  (val round, 0.5): 0.6841 +/- 0.0
+  federated  (final rd, val cutoff): 0.6871 +/- 0.0
+  gain (val-fed - val-local): None +/- None
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : None +/- None
+  FedAvg (best) AUROC    : 0.8163 +/- 0.0
+
+########## budget_louvain3/0.03/ft8  seed=44 ##########
+budget_louvain3/0.03/ft8 | 3 hospitals | patients each: [8241, 1029, 2492]
+FEDAVG macro-F1 by round: [0.674, 0.6908, 0.6944, 0.6938, 0.6951, 0.613, 0.6719, 0.6423]
+FEDAVG AUROC by round:    [0.7908, 0.8143, 0.8164, 0.8165, 0.8217, 0.8252, 0.8284, 0.8315]
+FEDERATED (val-selected round 8, cutoff 0.650): test F1 0.7088 (val 0.7344) | at 0.5: 0.6423 | final round, val cutoff 0.650: 0.7088 | worst-hospital 0.6869 | AUROC 0.8314811185077866
+FEDERATED (per-hospital cutoffs, val-selected round 8): test F1 0.7105 (val 0.7385) | worst-hospital 0.7004 | cutoffs [0.65, 0.675, 0.775]
+FEDAVG + FINE-TUNE (8 ep): [0.7106, 0.7491, 0.7156] | weighted = 0.7152 | epochs [4, 0, 8] | cutoffs [0.7, 0.675, 0.675]
+
+=== Phase 3 comparison (budget_louvain3/0.03/ft8) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.6951 / 0.6423 | AUROC 0.8217
+  local-only (alone, weighted)   : nan | AUROC nan
+  => FedAvg (best) does NOT beat local-only; below pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8241 | nan -> 0.6944 | +nan
+    H1: n=  1029 | nan -> 0.7258 | +nan
+    H2: n=  2492 | nan -> 0.6704 | +nan
+  worst-hospital: local nan -> FedAvg 0.6704 (+nan)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/ft8, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : None +/- None
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7105 +/- 0.0 | worst 0.7004 +/- 0.0 | fed+fine-tune 0.7152 +/- 0.0
+  FedAvg best-round      : 0.6951 +/- 0.0
+  FedAvg final           : 0.6423 +/- 0.0
+  gain (best-local)      : None +/- None
+  FedAvg-best vs pooled  : -0.0149
+  worst-hosp local       : None +/- None
+  worst-hosp FedAvg      : 0.6704 +/- 0.0
+  worst-hosp gain        : nan +/- nan
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): None +/- None  | worst None +/- None
+  federated  (val rd+cutoff): 0.7088 +/- 0.0  | worst 0.6869 +/- 0.0
+  federated  (val round, 0.5): 0.6423 +/- 0.0
+  federated  (final rd, val cutoff): 0.7088 +/- 0.0
+  gain (val-fed - val-local): None +/- None
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : None +/- None
+  FedAvg (best) AUROC    : 0.8217 +/- 0.0
+
+########## budget_louvain3/0.03/ft8  seed=45 ##########
+budget_louvain3/0.03/ft8 | 3 hospitals | patients each: [8620, 2491, 652]
+FEDAVG macro-F1 by round: [0.6777, 0.6828, 0.6856, 0.688, 0.6933, 0.6833, 0.5766, 0.6238]
+FEDAVG AUROC by round:    [0.7877, 0.7925, 0.7969, 0.801, 0.8086, 0.8144, 0.8205, 0.8242]
+FEDERATED (val-selected round 8, cutoff 0.675): test F1 0.7055 (val 0.6804) | at 0.5: 0.6238 | final round, val cutoff 0.675: 0.7055 | worst-hospital 0.6975 | AUROC 0.8242013066665751
+FEDERATED (per-hospital cutoffs, val-selected round 8): test F1 0.7078 (val 0.6848) | worst-hospital 0.705 | cutoffs [0.675, 0.725, 0.625]
+FEDAVG + FINE-TUNE (8 ep): [0.7052, 0.7109, 0.7315] | weighted = 0.7081 | epochs [6, 2, 2] | cutoffs [0.65, 0.65, 0.575]
+
+=== Phase 3 comparison (budget_louvain3/0.03/ft8) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.6933 / 0.6238 | AUROC 0.8086
+  local-only (alone, weighted)   : nan | AUROC nan
+  => FedAvg (best) does NOT beat local-only; below pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8620 | nan -> 0.6919 | +nan
+    H1: n=  2491 | nan -> 0.6859 | +nan
+    H2: n=   652 | nan -> 0.7169 | +nan
+  worst-hospital: local nan -> FedAvg 0.6859 (+nan)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/ft8, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : None +/- None
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7078 +/- 0.0 | worst 0.705 +/- 0.0 | fed+fine-tune 0.7081 +/- 0.0
+  FedAvg best-round      : 0.6933 +/- 0.0
+  FedAvg final           : 0.6238 +/- 0.0
+  gain (best-local)      : None +/- None
+  FedAvg-best vs pooled  : -0.0167
+  worst-hosp local       : None +/- None
+  worst-hosp FedAvg      : 0.6859 +/- 0.0
+  worst-hosp gain        : nan +/- nan
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): None +/- None  | worst None +/- None
+  federated  (val rd+cutoff): 0.7055 +/- 0.0  | worst 0.6975 +/- 0.0
+  federated  (val round, 0.5): 0.6238 +/- 0.0
+  federated  (final rd, val cutoff): 0.7055 +/- 0.0
+  gain (val-fed - val-local): None +/- None
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : None +/- None
+  FedAvg (best) AUROC    : 0.8086 +/- 0.0
+
+########## budget_louvain3/0.03/ft8  seed=46 ##########
+budget_louvain3/0.03/ft8 | 3 hospitals | patients each: [8661, 2494, 608]
+FEDAVG macro-F1 by round: [0.6489, 0.6847, 0.684, 0.6854, 0.5691, 0.6778, 0.6149, 0.67]
+FEDAVG AUROC by round:    [0.7748, 0.8079, 0.8099, 0.8081, 0.8148, 0.819, 0.8227, 0.8262]
+FEDERATED (val-selected round 8, cutoff 0.625): test F1 0.7021 (val 0.6960) | at 0.5: 0.6700 | final round, val cutoff 0.625: 0.7021 | worst-hospital 0.6877 | AUROC 0.8262161401855699
+FEDERATED (per-hospital cutoffs, val-selected round 8): test F1 0.7037 (val 0.6991) | worst-hospital 0.6914 | cutoffs [0.625, 0.7, 0.6]/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+
+FEDAVG + FINE-TUNE (8 ep): [0.7102, 0.7025, 0.707] | weighted = 0.7090 | epochs [6, 6, 8] | cutoffs [0.55, 0.55, 0.475]
+
+=== Phase 3 comparison (budget_louvain3/0.03/ft8) [FedAvg] ===  [macro-F1 | AUROC]
+  pooled (centralized, same protocol): 0.7100 | AUROC nan
+  FedAvg  best-round / final     : 0.6854 / 0.67 | AUROC 0.8081
+  local-only (alone, weighted)   : nan | AUROC nan
+  => FedAvg (best) does NOT beat local-only; below pooled
+  per-hospital  (n | local-only -> FedAvg | delta):
+    H0: n=  8661 | nan -> 0.6926 | +nan
+    H1: n=  2494 | nan -> 0.6527 | +nan
+    H2: n=   608 | nan -> 0.6625 | +nan
+  worst-hospital: local nan -> FedAvg 0.6527 (+nan)
+
+=== MULTI-SEED SUMMARY: budget_louvain3/0.03/ft8, 1 seeds ===
+  pooled (same protocol) : 0.71 +/- 0.0  | worst None +/- None
+  local-only             : None +/- None
+  PER-HOSPITAL CUTOFFS (primary): federated 0.7037 +/- 0.0 | worst 0.6914 +/- 0.0 | fed+fine-tune 0.709 +/- 0.0
+  FedAvg best-round      : 0.6854 +/- 0.0
+  FedAvg final           : 0.67 +/- 0.0
+  gain (best-local)      : None +/- None
+  FedAvg-best vs pooled  : -0.0246
+  worst-hosp local       : None +/- None
+  worst-hosp FedAvg      : 0.6527 +/- 0.0
+  worst-hosp gain        : nan +/- nan
+  --- VALIDATION-SELECTED (round+cutoff chosen on val; test read once) ---
+  local-only (val ep+cutoff): None +/- None  | worst None +/- None
+  federated  (val rd+cutoff): 0.7021 +/- 0.0  | worst 0.6877 +/- 0.0
+  federated  (val round, 0.5): 0.67 +/- 0.0
+  federated  (final rd, val cutoff): 0.7021 +/- 0.0
+  gain (val-fed - val-local): None +/- None
+  --- AUROC (weighted) ---
+  pooled AUROC           : None +/- None
+  local-only AUROC       : None +/- None
+  FedAvg (best) AUROC    : 0.8081 +/- 0.0
+checkpoint saved after ft8

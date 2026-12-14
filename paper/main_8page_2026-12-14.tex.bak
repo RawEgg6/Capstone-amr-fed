@@ -1,0 +1,350 @@
+\documentclass[conference,11pt]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{graphicx}
+\setlength{\columnsep}{0.25in}
+\addtolength{\topmargin}{0.06in}
+\addtolength{\textheight}{-0.06in}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{When Does Similarity-Weighted Aggregation Help? A Pre-Registered Study of Federated Antimicrobial-Resistance Prediction}
+\author{
+\IEEEauthorblockN{
+Vikramaditya Sharma,
+Saffiya Farook,
+Sanjana Chunduri,
+Arshia Jain,
+Swati Pratap Jagdale
+}
+\IEEEauthorblockA{
+\{pes2ug23am115, pes2ug23am087, pes2ug23am919, pes2ug23cs095\}@pesu.pes.edu\\
+swatigambhire@pes.edu
+}
+}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Hospitals cannot pool patient data, so antimicrobial-resistance (AMR) prediction is a natural federated-learning task. Plain FedAvg can hurt hospitals whose data differ from the average, and similarity-weighted aggregation, which lets each hospital borrow more from hospitals that look like it, is a common remedy. We ask when it actually helps. We build a federated pipeline on a heterogeneous patient--organism--antibiotic graph (ARMD: 1,601,980 susceptibility tests, 67,008 patients) and compare two hospital fingerprints, a graph-topology fingerprint and a label-based cross-antibiogram fingerprint, with FedAvg plus local fine-tuning, FedProx, FedMedian, uniform weights, local-only training, an oracle that knows the true hospital groups, and shuffled-fingerprint controls. Decision rules were fixed before the runs and every comparison is paired by seed with a 95\% interval. On two natural splits (10 organism-community hospitals, 3 Louvain hospitals) FedAvg with fine-tuning is the best method and the topology fingerprint is indistinguishable from its shuffled control. On a split built from realistic regional differences in resistance rates, even the oracle does not beat it. When hospitals instead follow conflicting labelling rules (injected label inversion, 3\% of the data), the label fingerprint beats FedAvg with fine-tuning by $+0.009$ macro-F1 and its shuffled control by $+0.010$, recovering about 85\% of the oracle's gain; the topology fingerprint also beats its shuffled control but recovers only about half of that gain. We argue that rate (prior) differences are absorbed by quantities each hospital already computes locally, whereas rule (concept) conflicts are not, and that only the latter leaves room for similarity weighting.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated Learning, Antimicrobial Resistance, Heterogeneous Graph Neural Networks, Personalized Aggregation, Non-IID Data, Negative Results.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Antimicrobial resistance (AMR) is a major global health threat~\cite{who2015}. Predicting whether an organism will be susceptible to an antibiotic before the laboratory result arrives can support empiric treatment, and the standard clinical tool, the hospital antibiogram, gives every patient the same estimate. Machine-learning models that condition on the individual patient can improve on it~\cite{corbin2022}. Hospitals, however, cannot share patient-level records, which makes federated learning~\cite{mcmahan2017} attractive. The difficulty is that hospitals differ in patients, organisms and prescribing, and one averaged model can help some hospitals while hurting others.
+
+A common response is similarity-weighted (personalized) aggregation: each hospital's model is a weighted average of the others' models, with more weight on hospitals judged similar~\cite{huang2021fedamp,zhang2021fedfomo,li2023fedgta}. How similarity is measured is the open design choice. Federated graph learning has proposed structural signals~\cite{li2023fedgta,tan2023fedstar,tan2024fedssp}, and our earlier design computed a 14-feature fingerprint from each hospital's graph. This paper reports what happened when we tested that idea carefully.
+
+Our aim is not to present a new aggregator that wins. It is to find out \emph{when} similarity weighting can help on real clinical data, with a protocol that can say no. The contributions are:
+\begin{enumerate}
+    \item A federated AMR pipeline on heterogeneous knowledge graphs of the public ARMD data, evaluated with per-hospital decision cutoffs and rounds selected on validation data, so that no arm gets a free advantage from test-set selection.
+    \item A falsification protocol fixed before the runs: the bar is FedAvg followed by local fine-tuning (a strong personalization baseline~\cite{jiang2019,cheng2022}); every fingerprint is compared with a \emph{shuffled} copy of itself; and an \emph{oracle} that is told the true hospital groups gives the largest gain any grouping could achieve (a headroom gate). All comparisons are paired by seed with 95\% intervals.
+    \item A negative result on two natural splits and on a split with realistic resistance-rate differences: FedAvg with fine-tuning is best, and the topology fingerprint carries no signal beyond its shuffled control. The oracle itself gains nothing on the rate-difference split.
+    \item A positive result where it should exist, and a reason: when hospitals follow conflicting labelling rules, both fingerprints beat the baseline and their shuffled controls, the label-based one by about twice as much, whereas rate differences leave no room for any grouping to help.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{AMR Prediction from Health Records}
+Corbin et al.\ train models on EHR data to produce patient-level antibiograms and report higher empiric coverage than clinicians' choices~\cite{corbin2022}. The ARMD dataset releases de-identified Stanford susceptibility data for such work~\cite{armd2025}, and ARMD-Predict extends it to four U.S. health systems with pooled gradient-boosted models that predict susceptibility at culture ordering~\cite{armdpredict}. Two design choices in ARMD-Predict matter here. It trains \emph{without} a site indicator and handles differences in local resistance levels \emph{after} prediction, by shifting the output to the local prevalence with the prior-correction of Saerens et al.~\cite{saerens2002}, which assumes that only the overall prevalence differs between sites. None of these systems is federated. We found no earlier work on federated AMR prediction, although our search was limited to the sources we could reach. Our task differs from ARMD-Predict's (we predict for a known organism and antibiotic, and the graph and splits differ), so scores are not comparable.
+
+\subsection{Aggregation, Robustness and Personalization}
+FedAvg~\cite{mcmahan2017} averages local models by sample count. FedProx~\cite{li2020} adds a proximal term against client drift; coordinate-wise median and trimmed-mean aggregation~\cite{yin2018} limit the influence of extreme updates, as does Krum~\cite{blanchard2017}. Personalized methods give each client its own model: FedAMP~\cite{huang2021fedamp} lets clients with similar models exchange more, FedFomo~\cite{zhang2021fedfomo} weights other clients' models by their measured benefit on the client's own data, and Ditto~\cite{li2021ditto} regularizes personal models toward a global one. A recurring finding is that FedAvg followed by local fine-tuning is a strong personalization baseline~\cite{jiang2019,cheng2022}, which we adopt as the bar for similarity weighting.
+
+\subsection{Federated Graph Learning}
+FedGTA~\cite{li2023fedgta} has each client upload a topology-aware smoothing confidence and mixed moments of neighbour features, computed after label propagation on its graph, and uses them for personalized aggregation in federated node classification. AdaFGL~\cite{li2024adafgl} targets topology heterogeneity in federated node classification, FedStar~\cite{tan2023fedstar} shares structural knowledge across non-IID graphs, and FedSSP~\cite{tan2024fedssp} combines spectral knowledge with personalized preference. FedHGN~\cite{fu2023} treats federated heterogeneous graph networks, and FedNI~\cite{peng2022}, FedBrain~\cite{yang2024} and Ensemble-GNN~\cite{pfeifer2023} apply federated graph models to disease prediction, brain-imaging and disease-module tasks. These methods were designed for node classification on one large graph split among clients, mostly on benchmark graphs. Our graph is heterogeneous, each hospital is a separate patient subgraph, and the task is link-level (patient, organism, antibiotic) prediction.
+
+\subsection{Fairness and Distribution Shift}
+Agnostic federated learning~\cite{mohri2019} and q-FFL~\cite{li2020qffl} target worst-client performance. We report the worst hospital but do not optimize it. We separate a change in label prevalence (prior shift, which can be corrected after prediction~\cite{saerens2002}) from a change in the labelling rule itself (concept shift), and this distinction drives the interpretation of our results.
+
+\subsection{What Is New Here}
+Relative to federated graph methods, we make no claim that our fingerprint is a better aggregator. The topology fingerprint is a hand-built descriptor of each hospital's graph (Section~\ref{sec:fp}), related in spirit to FedGTA's structural signals but cheaper and not learned. The contribution is a test design (oracle headroom gate, shuffled-fingerprint control, fine-tuning baseline, pre-registered rules) and the finding that it separates two regimes: similarity weighting has no room to help when hospitals differ in resistance \emph{rates}, and does help when they differ in the labelling \emph{rule}.
+
+\section{Data and Methodology}
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{methology_flowchart.png}
+    \caption{Workflow of the federated AMR pipeline: data preparation, hospital simulation, per-hospital graph construction, federated training with one of the aggregation rules, and evaluation.}
+    \label{fig:methodology}
+\end{figure*}
+
+\subsection{Dataset and Task}
+We use ARMD~\cite{armd2025}, de-identified Stanford Health Care records. After keeping cultures with valid Susceptible, Intermediate or Resistant labels, the cohort has 1,601,980 susceptibility tests from 67,008 patients. Resistant and Intermediate form the positive class:
+\begin{equation}
+y = \begin{cases} 1 & \text{Resistant or Intermediate},\\ 0 & \text{Susceptible}.\end{cases}
+\end{equation}
+About 20\% of labels are positive. The metric is macro-F1, with AUROC as a threshold-free check.
+
+\subsection{Per-Hospital Graph}
+Each hospital builds its own graph from its patients. It has three node types (patient, organism, antibiotic) and the edges patient--grew--organism, organism--tested--antibiotic and organism--known-resistant--antibiotic (the last from a published intrinsic-resistance table), each with a reverse edge. Patient nodes carry age, gender, an area-deprivation index and culture counts. Organism and antibiotic nodes carry log prevalence, degree, and the \emph{hospital's own smoothed resistance rate} computed from its training labels. Each test also receives five patient-history features computed only from the patient's earlier cultures: number of prior cultures, prior resistance overall, for the same antibiotic and for the same organism (shrunk toward the global rate), and days since the previous culture. All label-derived quantities use the training patients only. Patients are split 70/15/15 into train, validation and test, grouped by patient.
+
+\subsection{Model: AMR-SAGE}
+All hospitals train the same heterogeneous GraphSAGE model~\cite{hamilton2017}: two relation-wise SAGE layers (hidden size 128, mean aggregation across relations), then an MLP decoder over the concatenated patient, organism and antibiotic embeddings and the five history features. Loss is class-weighted binary cross-entropy; optimizer Adam (learning rate $10^{-3}$, weight decay $10^{-4}$); full-batch training.
+
+\subsection{Hospital Simulation}
+Hospitals are simulated by partitioning the single-institution data. Natural splits: \textbf{Organism-community split} (10 hospitals formed from communities of the organism graph; the largest holds about 57\% of patients, the others 2,884--4,886) and \textbf{Louvain split} (3 hospitals from Louvain clustering~\cite{blondel2008}; about 48,800, 14,200 and 4,000 patients). Two artificial splits probe specific kinds of difference (Section~\ref{sec:artificial}).
+
+\subsection{Aggregation Methods and Baselines}
+All federated arms use 8 rounds of 4 local epochs; local-only training uses 32 epochs. \textbf{FedAvg} averages by sample count~\cite{mcmahan2017}, \textbf{FedProx} adds a proximal term with $\mu = 0.01$~\cite{li2020}, \textbf{FedMedian} uses the coordinate-wise median~\cite{yin2018}, and \textbf{Uniform} gives every hospital equal weight. \textbf{FedAvg + fine-tune} (FedAvg+FT) trains each hospital's copy of the final global model for 8 further local epochs; every personalized arm below receives the same fine-tune. We do not run FedTrimmedAvg or a pooled centralized model in the final protocol.
+
+\textbf{Personalized aggregation (v3).} Hospital $i$ receives the model $\sum_j W_{ij}\,w_j$, where $w_j$ is hospital $j$'s locally trained model and
+\begin{equation}
+W_{i\cdot} = \operatorname{softmax}\!\big(-D_{i\cdot}/(\bar D\,T)\big),
+\end{equation}
+with $D$ a dissimilarity between hospitals, $\bar D$ its mean off-diagonal value (so $T$ has the same meaning on every split), and $D_{ii}=0$ so the diagonal is the largest weight. $T\to 0$ is local training and $T\to\infty$ is uniform averaging. $T\in\{0.25,0.5,1\}$ is chosen on validation data. The two fingerprints differ only in how $D$ is computed.
+
+\subsection{Fingerprints}\label{sec:fp}
+\textbf{Topology fingerprint.} Each hospital is described by 14 statistics of its training graph: log numbers of patients, organisms, antibiotics and tested edges; tested-edge density; mean and standard deviation of organism and antibiotic degree; the resistance rate; homophily; hubness; the mean history prior; and the number of Louvain communities. In the distance $D$ we drop the resistance rate, the two size features and any near-constant column, then z-score across hospitals and use Euclidean distance, so about 11 features enter. These are label-light descriptors of \emph{case mix and structure}.
+
+\textbf{Label fingerprint (cross-antibiogram).} Each hospital shares only its antibiogram, the smoothed resistance rate of every organism--antibiotic pair. $D_{ij}$ is the loss hospital $i$ incurs when predicting its own training tests from hospital $j$'s antibiogram, minus the loss with its own. It measures whether $j$'s \emph{labelling pattern} fits $i$'s labels.
+
+\textbf{Controls.} The \emph{shuffled} control hands each hospital another hospital's fingerprint (a derangement) and keeps everything else identical, so any gain over it must come from the fingerprint's information. The \emph{oracle} sets equal weights inside the true group and zero outside.
+
+\section{Experimental Protocol}
+\subsection{Decision Rules and Statistics}
+Rules were written before the runs (pre-registration documents are in the repository) and later changes are dated iterations. Each hospital picks its own decision cutoff, and the round (or epoch), on its own validation data; test data are read once. The primary metric on natural splits is the test macro-F1 weighted by hospital size, with each hospital at its own cutoff. We also report the worst hospital and AUROC. For the artificial splits we use the unweighted mean over hospitals. Comparisons are paired by seed (seeds 42--46) and reported as mean difference, 95\% $t$-interval ($n=5$) and the number of seeds above zero. A fingerprint \emph{works} only if both its gain over FedAvg+FT and its gain over its shuffled control have intervals above zero, and only if the oracle gate passed (oracle minus FedAvg+FT with interval above zero). Seeds change training randomness; on the Louvain and era splits they also change the partition, while the organism-community split is fixed.
+
+\subsection{Infrastructure and Reproducibility}
+Experiments use Flower~\cite{beutel2020} with Ray simulation. All experiments, every arm of every table, were run on one Apple M2 Mac (CPU only, no GPU) with the same code, data and seeds, so the hardware mismatch that weakened our earlier draft (some arms on a GPU, others on a CPU) no longer applies. The code, 80+ unit tests, notebooks and pre-registrations are public.
+
+\section{Results on Natural Splits}
+Table~\ref{tab:org} and Table~\ref{tab:louv} give the final-protocol results. The earlier draft's best-round numbers, which selected the best round on test data, are superseded.
+
+\begin{table*}[t]
+\centering
+\caption{Organism-community split (10 hospitals, 5 seeds, mean $\pm$ std). Size-weighted test macro-F1 with per-hospital cutoffs; v3 uses $T=0.25$ chosen on validation.}
+\label{tab:org}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{Macro-F1} & \textbf{Worst hospital} & \textbf{AUROC} \\
+\midrule
+Local-only & $0.7219 \pm 0.0039$ & $0.6959 \pm 0.0058$ & $0.8417 \pm 0.0029$ \\
+FedAvg & $0.7257 \pm 0.0027$ & $0.7017 \pm 0.0024$ & $0.8470 \pm 0.0024$ \\
+\textbf{FedAvg + fine-tune} & $\mathbf{0.7308 \pm 0.0029}$ & $\mathbf{0.7068 \pm 0.0027}$ & -- \\
+FedProx & $0.7246 \pm 0.0029$ & $0.7006 \pm 0.0028$ & $0.8466 \pm 0.0025$ \\
+FedMedian & $0.7228 \pm 0.0023$ & $0.6986 \pm 0.0020$ & $0.8443 \pm 0.0018$ \\
+Uniform & $0.7228 \pm 0.0025$ & $0.6988 \pm 0.0020$ & $0.8443 \pm 0.0020$ \\
+Topology v1 (fixed weights) & $0.7239 \pm 0.0028$ & $0.6999 \pm 0.0025$ & $0.8449 \pm 0.0030$ \\
+Topology v3 & $0.7268 \pm 0.0031$ & $0.7027 \pm 0.0036$ & $0.8480 \pm 0.0029$ \\
+Topology v3, shuffled & $0.7265 \pm 0.0021$ & $0.7022 \pm 0.0023$ & $0.8482 \pm 0.0017$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Louvain split (3 hospitals, 5 seeds, mean $\pm$ std). Same metrics; v3 uses $T=0.5$.}
+\label{tab:louv}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{Macro-F1} & \textbf{Worst hospital} & \textbf{AUROC} \\
+\midrule
+Local-only & $0.7085 \pm 0.0050$ & $0.7021 \pm 0.0044$ & $0.8308 \pm 0.0038$ \\
+FedAvg & $0.7099 \pm 0.0042$ & $0.7052 \pm 0.0029$ & $0.8361 \pm 0.0030$ \\
+\textbf{FedAvg + fine-tune} & $\mathbf{0.7156 \pm 0.0046}$ & $\mathbf{0.7103 \pm 0.0038}$ & -- \\
+FedProx & $0.7094 \pm 0.0041$ & $0.7045 \pm 0.0028$ & $0.8358 \pm 0.0029$ \\
+FedMedian & $0.7095 \pm 0.0038$ & $0.7044 \pm 0.0022$ & $0.8349 \pm 0.0037$ \\
+Uniform & $0.7094 \pm 0.0030$ & $0.7043 \pm 0.0018$ & $0.8348 \pm 0.0027$ \\
+Topology v1 (fixed weights) & $0.7088 \pm 0.0036$ & $0.7036 \pm 0.0024$ & $0.8345 \pm 0.0028$ \\
+Topology v3 & $0.7119 \pm 0.0041$ & $0.7066 \pm 0.0030$ & $0.8372 \pm 0.0030$ \\
+Topology v3, shuffled & $0.7118 \pm 0.0044$ & $0.7066 \pm 0.0034$ & $0.8370 \pm 0.0033$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Paired differences on the natural splits (mean difference in size-weighted macro-F1, 95\% interval, seeds above zero out of 5). Intervals that exclude zero are marked $*$.}
+\label{tab:paired}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Comparison} & \textbf{Organism (10)} & \textbf{Louvain (3)} \\
+\midrule
+FedAvg+FT $-$ local-only & $+0.0088\;[+0.0059,+0.0118]^*$, 5/5 & $+0.0071\;[+0.0052,+0.0090]^*$, 5/5 \\
+v3 $-$ FedAvg+FT & $-0.0039\;[-0.0061,-0.0018]^*$, 0/5 & $-0.0037\;[-0.0061,-0.0014]^*$, 0/5 \\
+v3 $-$ v3 shuffled & $+0.0003\;[-0.0030,+0.0036]$, 3/5 & $+0.0000\;[-0.0009,+0.0010]$, 2/5 \\
+v3 $-$ local-only & $+0.0049\;[+0.0025,+0.0073]^*$, 5/5 & $+0.0034\;[+0.0000,+0.0068]$, 4/5 \\
+v3 $-$ FedAvg & $+0.0011\;[-0.0000,+0.0023]$, 4/5 & $+0.0020\;[+0.0005,+0.0035]^*$, 5/5 \\
+Uniform $-$ FedAvg & $-0.0029\;[-0.0040,-0.0018]^*$, 0/5 & $-0.0005\;[-0.0027,+0.0017]$, 3/5 \\
+FedAvg $-$ FedMedian & $+0.0029\;[+0.0017,+0.0040]^*$, 5/5 & $+0.0004\;[-0.0014,+0.0021]$, 4/5 \\
+Topology v1 $-$ Uniform & $+0.0011\;[+0.0003,+0.0019]^*$, 5/5 & $-0.0006\;[-0.0013,+0.0002]$, 0/5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{FedAvg with fine-tuning is best on both splits}, above local-only by $+0.0088$ (10 hospitals, 5/5 seeds) and $+0.0071$ (3 hospitals, 5/5 seeds), and above topology v3 by about $0.004$ in both (0/5 seeds). Differences between the other aggregators are at most about $0.003$.
+
+\textbf{The topology fingerprint carries no usable signal.} Real v3 equals its shuffled control to within $0.0003$ on both splits (intervals $[-0.0030,+0.0036]$ and $[-0.0009,+0.0010]$). v3's small edge over FedAvg comes from the personalization structure (each hospital keeps most of its own model), not from which hospitals look alike. The fixed-weight Topology v1 beats Uniform by $+0.0011$ on the organism split, but its weights place about 19\% on the largest hospital (against 10\% under Uniform), a partial return to size weighting, and Uniform is itself $0.0029$ below FedAvg. We do not read this as a fingerprint effect.
+
+\textbf{Effect size and significance.} Most gaps are below $0.01$ F1. The intervals show which are distinguishable from training noise: the fine-tuning advantage and the gaps of v3 below FedAvg+FT are, while v3 versus its control and the spread among FedAvg, FedProx, FedMedian and Uniform on Louvain are not. The only large movement in Tables~\ref{tab:org} and~\ref{tab:louv} is federation itself (AUROC rises about $0.005$ over local-only), and per-hospital cutoffs matter: with one shared cutoff the federated arms lose about $0.003$.
+
+\textbf{Per-hospital view.} Averages hide who gains. On the organism split FedAvg+FT beats local-only in 7 of 10 hospitals; three small hospitals (H5, H8, H9) remain below local-only even with fine-tuning. Plain FedAvg is $0.013$ below local-only on the middle Louvain hospital, and fine-tuning removes that gap. 
+
+\textbf{Low data.} Federation matters more when each hospital has less data. With 3\% of each hospital's training patients (about 3,300 tests), FedAvg beats local-only by $+0.016$ and FedAvg+FT by $+0.021$ on a third, ward-based 10-hospital split ($n=5$ partitions), against a tie at full data. On the two natural splits at 3\% (3 seeds, so only indicative), neither fingerprint beats FedAvg+FT: topology v3 is $+0.003$ on the organism split ($[-0.002,+0.007]$) and $-0.002$ on Louvain, and the label fingerprint is $+0.003$ and $-0.003$, within $0.002$ of its shuffled control in either direction.
+
+\section{When Hospitals Differ on Purpose}\label{sec:artificial}
+ARMD's hospitals are subsets of one laboratory, so their labelling behaviour barely differs: natural splits are only $1.08$--$1.10\times$ more different than random splits by our concept-shift measure. To test what similarity weighting needs, we build two artificial splits. Both are \emph{synthetic}, so they show a mechanism, not that ARMD needs it. Both use 3\% of each hospital's training data, where federation helps most, and the unweighted mean test F1 over hospitals.
+
+\subsection{Resistance-Rate Differences}
+Real hospitals and regions differ in resistance rates. A published two-hospital comparison in Gaza reports odds ratios of $2.6$ to $3.7$ for ceftriaxone, ciprofloxacin and amikacin~\cite{gaza2025}, and we use a range of the same order. We assign each of 414 organism--antibiotic pairs (96.5\% of tests) a per-hospital target resistance rate: the pair's overall rate moved on the logit scale by a regional profile plus a smaller hospital term, with drugs of one class sharing their organism's shift, and the most-to-least-resistant odds ratio of each block drawn from $2.0$--$3.6$. Ten hospitals form three regions. Labels are changed by the fewest random flips (3.5\% of labels), or in a second version by dropping rows (24\% of rows) so that every label stays real.
+
+\textbf{Result: nothing helps, even the oracle.} Equal weights inside the true regions do not beat FedAvg+FT:
+\begin{itemize}
+    \item label flips: $-0.0027$ $[-0.0058,+0.0005]$ (0/5 seeds above zero);
+    \item row resampling: $-0.0008$ $[-0.0053,+0.0037]$;
+    \item rate inputs removed from the graph: $-0.0030$ $[-0.0070,+0.0011]$.
+\end{itemize}
+The pre-registered gate failed in all three, so no fingerprint was evaluated. Oracle groups made of random hospitals of the same sizes score like FedAvg+FT ($+0.0001$), so the true regions carried no extra information. The whole shift costs FedAvg+FT only $0.005$--$0.009$ F1, the most any grouping could recover.
+
+\textbf{Why (an explanation, with its evidence).} A difference in rates is a prior shift. The model already receives each hospital's own organism- and antibiotic-level resistance rates and each patient's own history, local training and the fine-tune learn the rest, and the per-hospital cutoff absorbs the base-rate change. Two measurements support this. First, in an offline model without federation, knowing each hospital's own pair-level rate on top of patient history and the pooled pair rate adds only $+0.004$ AUROC on the shifted data and $-0.001$ on the original data; this ceiling is about the size of the seed-to-seed noise. Second, removing the rate inputs lowers every arm by about $0.04$ F1 (FedAvg+FT $0.6734\to0.6339$), so they matter a great deal, but the oracle still does not win without them. We have not tested whether the pair-level shift itself is visible to the model; the fine-tune could also explain the null.
+
+\subsection{Conflicting Rules (Label Inversion)}
+In the second split, ten hospitals form two groups of five by patient era, and for the later-era group the labels of a fixed random 25\% of antibiotics are inverted. The groups now follow opposite rules for those drugs, which no input reveals: a concept shift. Table~\ref{tab:inv} gives the results at 3\% data.
+
+\begin{table}[t]
+\centering
+\caption{Label-inversion split (25\% of antibiotics), 3\% data, 5 seeds. Unweighted mean macro-F1 after the same 8-epoch fine-tune.}
+\label{tab:inv}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Arm} & \textbf{F1} & \textbf{Gain over FedAvg+FT} \\
+\midrule
+FedAvg + fine-tune & $0.7536$ & -- \\
+Label fingerprint, shuffled & $0.7531$ & $-0.0005$ \\
+Topology fingerprint, shuffled & $0.7542$ & $+0.0006$ \\
+Topology fingerprint (real) & $0.7587$ & $+0.0050\;[+0.0014,+0.0086]^*$ \\
+Label fingerprint (real) & $0.7627$ & $+0.0090\;[+0.0026,+0.0155]^*$ \\
+Oracle (true groups) & $0.7642$ & $+0.0106\;[+0.0049,+0.0162]^*$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The oracle gate passes ($+0.0106$, 5/5 seeds). The label fingerprint beats FedAvg+FT ($+0.0090$, 5/5 seeds) and its shuffled control ($+0.0096$ $[+0.0037,+0.0154]$, 5/5 seeds), and is within $0.0015$ of the oracle (interval $[-0.0001,+0.0032]$). It places 77\% of each hospital's weight on its own group (oracle 80\%); the shuffled control spreads the weight over both groups (32\% own, 48\% other) and scores like FedAvg+FT. Both pre-registered conditions hold. The topology fingerprint also meets the pre-registered rule: $+0.0050$ $[+0.0014,+0.0086]$ over FedAvg+FT and $+0.0045$ $[+0.0002,+0.0087]$ over its shuffled control (5/5 seeds each). It recovers about half of the oracle's gain and puts only 55\% of the weight on the own group; the label fingerprint is $0.0040$ better ($[-0.0002,+0.0082]$, 5/5 seeds). Our pre-registered expectation, that the topology fingerprint would fail here as on the natural splits, was wrong. The two era groups also differ in case mix and graph structure, so this does not show that the topology fingerprint reads the labelling rule itself. The gain, about one F1 point, is of the same size as the whole benefit of federation over local-only (about $0.01$), and it is the only place in our experiments where similarity weighting clears a significance test. At full data on the same shift, an earlier three-seed run showed the same direction ($+0.0057$ for the label fingerprint, $+0.0074$ for the oracle, without a shuffled control).
+
+\section{Discussion}
+\textbf{What the fingerprints can see.} Aggregation weights should favour hospitals whose rule $P(y\mid x)$ matches one's own. The label fingerprint measures that directly, through how well one hospital's antibiogram predicts another's labels. The topology fingerprint is built from label-light graph statistics, so it describes case mix and structure. Offline on the rate-difference split the true-group distance ratio (within versus between regions) was $0.55$; the label fingerprint saw it ($0.39$) and the topology fingerprint did not ($1.10$). On the inversion split the topology fingerprint did find the groups (55\% own-group weight) and gained, most likely because the two eras also differ in case mix, while the label fingerprint found them better (77\%). So fingerprints help when groups are separable by what they measure, and the label fingerprint measures what matters. On the natural splits there are no such groups: the shuffled control equals the real fingerprint.
+
+\textbf{Why rates do not need aggregation weights.} The common ways a hospital differs, a different resistance level, are handled by quantities each hospital computes itself (local rate inputs, per-hospital cutoff, fine-tune), the same logic as prior-shift correction~\cite{saerens2002}. A rule conflict cannot be corrected locally because the input does not reveal which rule applies, so weighting across hospitals is the only lever. This is why similarity weighting wins only on the inversion split.
+
+\textbf{Anticipated questions.} (i)~\emph{Is the fingerprint better than simpler aggregation?} Not on real splits; it is better only when hospitals follow conflicting rules and the fingerprint is label-based. (ii)~\emph{Why these 14 features?} They were chosen a priori as structural summaries. The shuffled control shows they add nothing on the natural splits and some signal on the inversion split, where eras differ in structure. We did not run a per-feature ablation; on the natural splits, where the fingerprint equals its control, it cannot find a helpful subset, and on the inversion split it is open work. (iii)~\emph{Fairness of comparison.} All arms of a table come from one run, and every personalized arm gets the same fine-tune.
+
+\section{Limitations}
+\textbf{Single institution and synthetic differences.} All hospitals are carved from one dataset. The inversion shift is not a clinical process: it shows that the mechanism works under rule conflict, not that ARMD or real federations need it. We tested one inversion level (25\%) and one rate-difference design.
+
+\textbf{Data levels.} Both artificial splits were run only with 3\% of each hospital's training data, where federation helps most; we do not know how the results change at full data. The only full-data evidence on an artificial split is an earlier three-seed run of the inversion shift (oracle $+0.0074$, label fingerprint $+0.0057$ over FedAvg+FT, no shuffled control, no topology fingerprint); the rate-difference split was not run at full data.
+
+\textbf{Statistics.} Five seeds give wide intervals; they cover training randomness (and the partition for the Louvain and inversion splits) but not other hospital splits. The low-data natural-split comparisons have three seeds. The fine-tune adds 8 epochs (40 versus 32) while all federated arms are still improving at the budget, so part of the fine-tune advantage may be extra training; a budget-matched control for the natural splits is only partly covered by the low-data runs.
+
+\textbf{Missing comparisons.} We did not run FedGTA, AdaFGL, FedStar, FedSSP, FedAMP or FedFomo. Those methods were built for node classification on one large graph or for image tasks and would need adaptation to a heterogeneous hospital graph. We chose FedAvg+FT as the bar because it is the strong baseline in the personalization literature~\cite{jiang2019,cheng2022}. Comparing against them is the main open item.
+
+\textbf{Fingerprints and fairness.} The fingerprint compares hospitals by their statistics; privacy leakage from sharing it was not evaluated. No per-feature ablation was run. Worst-hospital F1 is a practical indicator, not a formal fairness criterion such as equalized odds~\cite{hardt2016}.
+
+\section{Conclusion}
+On real ARMD hospital splits and on splits with realistic resistance-rate differences, similarity-weighted aggregation does not beat FedAvg with local fine-tuning, and the topology fingerprint cannot be told apart from a shuffled copy of itself. The same protocol shows a gain of about one F1 point when hospitals follow conflicting rules and the fingerprint is label-based. The practical advice for a federation of hospitals that mostly differ in resistance rates is therefore simple: use FedAvg with local fine-tuning and per-hospital decision cutoffs. Future work: comparison with federated graph and personalization methods, ten or more seeds, a budget-matched control, external hospitals, and privacy analysis.
+
+\section*{Reproducibility}
+Code, pre-registrations, and run notebooks: \url{https://github.com/RawEgg6/Capstone-amr-fed}. ARMD is public through Dryad~\cite{armd2025}.
+
+\begin{thebibliography}{30}
+
+\bibitem{who2015}
+World Health Organization, ``Global Action Plan on Antimicrobial Resistance,'' 2015.
+
+\bibitem{mcmahan2017}
+B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas, ``Communication-Efficient Learning of Deep Networks from Decentralized Data,'' in \emph{Proc. AISTATS}, 2017.
+
+\bibitem{corbin2022}
+C. K. Corbin et al., ``Personalized antibiograms for machine learning driven antibiotic selection,'' \emph{Communications Medicine}, 2022, doi:10.1038/s43856-022-00094-8.
+
+\bibitem{armd2025}
+F. Nateghi Haredasht et al., ``Antibiotic Resistance Microbiology Dataset ({ARMD}): A Resource for Antimicrobial Resistance from {EHRs},'' arXiv:2503.07664, 2025.
+
+\bibitem{armdpredict}
+HealthRex Lab, ``{ARMD-Predict}: Multi-site AI to predict antibiotic resistance before culture results,'' code repository, \url{https://github.com/HealthRex/ARMD-Predict}, accessed Nov.\ 2026.
+
+\bibitem{saerens2002}
+M. Saerens, P. Latinne, and C. Decaestecker, ``Adjusting the outputs of a classifier to new a priori probabilities: A simple procedure,'' \emph{Neural Computation}, vol. 14, no. 1, pp. 21--41, 2002.
+
+\bibitem{li2020}
+T. Li, A. K. Sahu, M. Zaheer, M. Sanjabi, A. Talwalkar, and V. Smith, ``Federated Optimization in Heterogeneous Networks,'' in \emph{Proc. MLSys}, 2020.
+
+\bibitem{yin2018}
+D. Yin, Y. Chen, R. Kannan, and P. Bartlett, ``Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates,'' in \emph{Proc. ICML}, 2018.
+
+\bibitem{blanchard2017}
+P. Blanchard, E. M. El Mhamdi, R. Guerraoui, and J. Stainer, ``Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent,'' in \emph{Proc. NeurIPS}, 2017.
+
+\bibitem{huang2021fedamp}
+Y. Huang et al., ``Personalized Cross-Silo Federated Learning on Non-IID Data,'' in \emph{Proc. AAAI}, 2021.
+
+\bibitem{zhang2021fedfomo}
+M. Zhang, K. Sapra, S. Fidler, S. Yeung, and J. M. Alvarez, ``Personalized Federated Learning with First Order Model Optimization,'' in \emph{Proc. ICLR}, 2021.
+
+\bibitem{li2021ditto}
+T. Li, S. Hu, A. Beirami, and V. Smith, ``Ditto: Fair and Robust Federated Learning Through Personalization,'' in \emph{Proc. ICML}, 2021.
+
+\bibitem{jiang2019}
+Y. Jiang, J. Kone\v{c}n\'y, K. Rush, and S. Kannan, ``Improving Federated Learning Personalization via Model Agnostic Meta Learning,'' arXiv:1909.12488, 2019.
+
+\bibitem{cheng2022}
+G. Cheng, K. Chadha, and J. Duchi, ``Fine-tuning is Fine in Federated Learning,'' arXiv:2108.07313.
+
+\bibitem{li2023fedgta}
+X. Li, Z. Wu, W. Zhang, Y. Zhu, R.-H. Li, and G. Wang, ``FedGTA: Topology-Aware Averaging for Federated Graph Learning,'' \emph{Proc. VLDB Endowment}, vol. 17, no. 1, pp. 41--50, 2023.
+
+\bibitem{li2024adafgl}
+X. Li, Z. Wu, W. Zhang, H. Sun, R.-H. Li, and G. Wang, ``{AdaFGL}: A New Paradigm for Federated Node Classification with Topology Heterogeneity,'' in \emph{Proc. IEEE ICDE}, 2024.
+
+\bibitem{tan2023fedstar}
+Y. Tan, Y. Liu, G. Long, J. Jiang, Q. Lu, and C. Zhang, ``Federated Learning on Non-IID Graphs via Structural Knowledge Sharing,'' in \emph{Proc. AAAI}, 2023.
+
+\bibitem{tan2024fedssp}
+Z. Tan, G. Wan, W. Huang, and M. Ye, ``{FedSSP}: Federated Graph Learning with Spectral Knowledge and Personalized Preference,'' in \emph{Proc. NeurIPS}, 2024.
+
+\bibitem{fu2023}
+X. Fu and I. King, ``{FedHGN}: A Federated Framework for Heterogeneous Graph Neural Networks,'' in \emph{Proc. IJCAI}, 2023.
+
+\bibitem{peng2022}
+L. Peng, N. Wang, N. Dvornek, X. Zhu, and X. Li, ``{FedNI}: Federated Graph Learning with Network Inpainting for Population-Based Disease Prediction,'' \emph{IEEE Trans. Medical Imaging}, 2022.
+
+\bibitem{yang2024}
+Y. Yang, H. Xie, H. Cui, and C. Yang, ``{FedBrain}: Federated Training of Graph Neural Networks for Connectome-Based Brain Imaging Analysis,'' in \emph{Proc. Pacific Symposium on Biocomputing}, 2024.
+
+\bibitem{pfeifer2023}
+B. Pfeifer et al., ``Ensemble-{GNN}: Federated Ensemble Learning with Graph Neural Networks for Disease Module Discovery and Classification,'' \emph{Biology Methods and Protocols}, vol. 8, no. 1, 2023.
+
+\bibitem{mohri2019}
+M. Mohri, G. Sivek, and A. T. Suresh, ``Agnostic Federated Learning,'' in \emph{Proc. ICML}, 2019.
+
+\bibitem{li2020qffl}
+T. Li, M. Sanjabi, A. Beirami, and V. Smith, ``Fair Resource Allocation in Federated Learning,'' in \emph{Proc. ICLR}, 2020.
+
+\bibitem{hardt2016}
+M. Hardt, E. Price, and N. Srebro, ``Equality of Opportunity in Supervised Learning,'' in \emph{Proc. NeurIPS}, 2016.
+
+\bibitem{hamilton2017}
+W. L. Hamilton, R. Ying, and J. Leskovec, ``Inductive Representation Learning on Large Graphs,'' in \emph{Proc. NeurIPS}, 2017, pp. 1024--1034.
+
+\bibitem{blondel2008}
+V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre, ``Fast unfolding of communities in large networks,'' \emph{J. Stat. Mech.}, P10008, 2008.
+
+\bibitem{beutel2020}
+D. J. Beutel et al., ``Flower: A Friendly Federated Learning Research Framework,'' arXiv:2007.14390, 2020.
+
+\bibitem{gaza2025}
+Two-hospital resistance comparison (El Aila and Abu El Aish hospitals, Gaza), \emph{BMC Microbiology}, vol. 25, art. 559, 2025.
+
+\end{thebibliography}
+
+\end{document}

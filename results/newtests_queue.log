@@ -1,0 +1,13 @@
+=== 13:28:48 stage rule_gate
+scripts/2026-11-30-queue.sh: line 4: 78385 Segmentation fault: 11  python scripts/2026-11-30-new-tests.py $s > results/newtests_$s.log 2>&1
+stage rule_gate FAILED (see results/newtests_rule_gate.log)
+=== 13:31:27 stage rule_fp
+=== 13:31:27 stage inv_baselines
+=== 13:49:23 stage inv_ablation
+=== 13:57:55 stage rule_baselines
+=== 13:57:56 stage rule_ablation
+=== 13:57:56 stage nat_org10
+=== 14:07:40 stage nat_louvain3
+=== 14:14:23 stage budget_org10
+=== 14:23:51 stage budget_louvain3
+=== 14:33:14 stage inv_full

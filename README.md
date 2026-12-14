@@ -53,3 +53,5 @@ AGENTS.md      primary entry point for AI agents (Claude Code reads this via CLA
 ```
 
 See `AGENTS.md` for the locked schema and the phase plan.
+
+**Where the project stands:** see `context.md` (status, findings, how to rebuild the paper) and `AGENTS.md` (rules).
