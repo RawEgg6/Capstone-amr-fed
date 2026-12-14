@@ -246,3 +246,35 @@ class SimFTStrategy(PersonalizedStrategy):
         append_simft_round({"round": server_round, "W": W.tolist(), "L": L.tolist()})
         mean = weighted_average(ordered, np.full(n, 1.0 / n))
         return ndarrays_to_parameters(mean), {"topology_mode": "simft"}
+
+
+class RoundMixStrategy(PersonalizedStrategy):
+    """Personalized aggregation whose mixing matrix is recomputed every round from the freshly trained hospital models by
+    ``weights_fn(ordered_models, run_config) -> W`` (rows sum to 1). Used for the FedAMP-style and FedGTA-style baselines
+    (``pfl_baselines``); hospital i's next model is ``sum_j W[i, j] theta_j`` and the driver fine-tunes from it, exactly as for
+    the other personalized arms. Every round's W is logged with the SimFT round log."""
+
+    def __init__(self, weights_fn, name: str, **kwargs):
+        super().__init__(W=np.eye(1), **kwargs)
+        self.weights_fn, self.name = weights_fn, name
+
+    def aggregate_fit(self, server_round, results, failures):
+        if not results:
+            return None, {}
+        trained: dict[int, list[np.ndarray]] = {}
+        for proxy, fit_res in results:
+            cid = int(fit_res.metrics["cid"])
+            self.proxy2cid[proxy.cid] = cid
+            trained[cid] = parameters_to_ndarrays(fit_res.parameters)
+        n = len(trained)
+        if sorted(trained) != list(range(n)):
+            raise RuntimeError(f"{self.name} needs every hospital each round, got {sorted(trained)}")
+        ordered = [trained[j] for j in range(n)]
+        W = np.asarray(self.weights_fn(ordered, read_run_config()), dtype=np.float64)
+        for i in range(n):
+            self.personal[i] = weighted_average(ordered, W[i])
+            save_personal_params(i, self.personal[i])
+        append_simft_round({"round": server_round, "W": W.tolist()})
+        mean = weighted_average(ordered, np.full(n, 1.0 / n))
+        return ndarrays_to_parameters(mean), {"topology_mode": self.name}
+

@@ -23,13 +23,14 @@ from .final_protocol import FT_EPOCHS
 
 SHIFT_FRACTIONS = {"shift10": 0.10, "shift25": 0.25, "shift50": 0.50, "shift100": 1.00}   # antibiotics inverted
 PANEL_SHARED = {"panel50": 0.50, "panel20": 0.20}       # share of antibiotics BOTH groups are tested on
-EXPERIMENTS = list(SHIFT_FRACTIONS) + list(PANEL_SHARED)
+RULE_ONLY = {"rule25": 0.25}   # 25% of antibiotics inverted for a RANDOM half of the patients (same case mix, only the rule differs)
+EXPERIMENTS = list(SHIFT_FRACTIONS) + list(PANEL_SHARED) + list(RULE_ONLY)
 ARMS = ("fedavg", "v3_topo", "v3_ab", "v3_ab_shuffled", "oracle")
 DEFAULT_ARMS = {"concept": ("fedavg", "v3_ab", "oracle"), "panel": ("fedavg", "v3_topo", "v3_ab", "oracle")}
 
 
 def kind(experiment: str) -> str:
-    return "concept" if experiment in SHIFT_FRACTIONS else "panel"
+    return "concept" if experiment in SHIFT_FRACTIONS or experiment in RULE_ONLY else "panel"
 
 
 def shifted_df(df: pd.DataFrame, frac: float, seed: int = 0) -> pd.DataFrame:
@@ -44,6 +45,19 @@ def shifted_df(df: pd.DataFrame, frac: float, seed: int = 0) -> pd.DataFrame:
     chosen = np.random.default_rng(seed).choice(abx, size=max(1, int(round(frac * len(abx)))), replace=False)
     late = out[PK].map(patient_era(out, 2)).to_numpy() == 1
     flip = late & out[ABX].isin(chosen).to_numpy()
+    out.loc[flip, "label"] = (1 - out.loc[flip, "label"]).astype("int8")
+    return out
+
+
+def rule_df(df: pd.DataFrame, frac: float, seed: int = 0) -> pd.DataFrame:
+    """Copy of ``df`` where patients of hash-group 1 (a random half, same case mix as group 0) have the label of a fixed random
+    ``frac`` of the antibiotics inverted. Unlike ``shifted_df`` the two groups differ ONLY in the labelling rule, not in era,
+    organisms or drugs seen. The groups are the hospitals of ``panel_partition`` (hospital = group * 5 + random 0..4)."""
+    from ..data_loader import ABX, PK
+    out = df.copy()
+    abx = np.array(sorted(out[ABX].unique()))
+    chosen = np.random.default_rng(seed).choice(abx, size=max(1, int(round(frac * len(abx)))), replace=False)
+    flip = (_patient_group(out[PK]) == 1) & out[ABX].isin(chosen).to_numpy()
     out.loc[flip, "label"] = (1 - out.loc[flip, "label"]).astype("int8")
     return out
 
@@ -85,6 +99,8 @@ def build(experiment: str, df: pd.DataFrame):
     """(experiment df, partition_fn(df, seed))."""
     if experiment in SHIFT_FRACTIONS:
         return shifted_df(df, SHIFT_FRACTIONS[experiment]), concept_partition
+    if experiment in RULE_ONLY:
+        return rule_df(df, RULE_ONLY[experiment]), panel_partition
     if experiment in PANEL_SHARED:
         return panel_df(df, PANEL_SHARED[experiment]), panel_partition
     raise ValueError(f"unknown experiment {experiment!r}; choose from {EXPERIMENTS}")

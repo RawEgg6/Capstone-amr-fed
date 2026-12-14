@@ -1,0 +1,195 @@
+split,seed,set,own_group_share
+shift25,42,default,0.5954700430645584
+shift25,42,drop log_organisms,0.58751816476791
+shift25,42,only log_organisms,0.7223616974757426
+shift25,42,drop log_antibiotics,0.5881541513204598
+shift25,42,only log_antibiotics,0.730622267216138
+shift25,42,drop tested_density,0.5888418013089366
+shift25,42,only tested_density,0.7025988732291351
+shift25,42,drop org_degree_mean,0.5980385079369461
+shift25,42,only org_degree_mean,0.633629397206373
+shift25,42,drop org_degree_std,0.6624991295021162
+shift25,42,only org_degree_std,0.27471740486251023
+shift25,42,drop abx_degree_mean,0.5981445242794733
+shift25,42,only abx_degree_mean,0.6156427126437836
+shift25,42,drop abx_degree_std,0.5901423007867004
+shift25,42,only abx_degree_std,0.6847846056863066
+shift25,42,drop homophily_mean,0.5988312884788436
+shift25,42,only homophily_mean,0.6464931972125895
+shift25,42,drop hubness_mean,0.5855405365498805
+shift25,42,only hubness_mean,0.7582874856073791
+shift25,42,drop history_prior_rate,0.5856703568097108
+shift25,42,only history_prior_rate,0.7611589280917846
+shift25,42,"label-free (drop homophily, history prior)",0.588183393955737
+shift25,43,default,0.5292317426169922
+shift25,43,drop log_organisms,0.5208352131485586
+shift25,43,only log_organisms,0.6568623973886376
+shift25,43,drop log_antibiotics,0.5162072448387566
+shift25,43,only log_antibiotics,0.7329444000551241
+shift25,43,drop tested_density,0.5190165790283513
+shift25,43,only tested_density,0.6857869073490195
+shift25,43,drop org_degree_mean,0.5304044975490211
+shift25,43,only org_degree_mean,0.581976413556552
+shift25,43,drop org_degree_std,0.5939635965901211
+shift25,43,only org_degree_std,0.23845691766479718
+shift25,43,drop abx_degree_mean,0.5692778441197605
+shift25,43,only abx_degree_mean,0.33635726525371934
+shift25,43,drop abx_degree_std,0.5238466748352899
+shift25,43,only abx_degree_std,0.6069439634674701
+shift25,43,drop homophily_mean,0.5185520021944569
+shift25,43,only homophily_mean,0.6869737743749615
+shift25,43,drop hubness_mean,0.5153696983917396
+shift25,43,only hubness_mean,0.7586425484867884
+shift25,43,drop history_prior_rate,0.5150943292825367
+shift25,43,only history_prior_rate,0.7649281331303733
+shift25,43,"label-free (drop homophily, history prior)",0.5018317259094695
+shift25,44,default,0.551651532523332
+shift25,44,drop log_organisms,0.5462723024201586
+shift25,44,only log_organisms,0.6166732764351581
+shift25,44,drop log_antibiotics,0.5416200090189516
+shift25,44,only log_antibiotics,0.715528794990404
+shift25,44,drop tested_density,0.5423861728232382
+shift25,44,only tested_density,0.6759400181219519
+shift25,44,drop org_degree_mean,0.5588021135460652
+shift25,44,only org_degree_mean,0.5478799803060462
+shift25,44,drop org_degree_std,0.5886445765769213
+shift25,44,only org_degree_std,0.2694129927228949
+shift25,44,drop abx_degree_mean,0.5805432609156633
+shift25,44,only abx_degree_mean,0.3482327736145981
+shift25,44,drop abx_degree_std,0.5499742970978115
+shift25,44,only abx_degree_std,0.5716416953696835
+shift25,44,drop homophily_mean,0.5436223612386746
+shift25,44,only homophily_mean,0.6837138455764553
+shift25,44,drop hubness_mean,0.5391970368916308
+shift25,44,only hubness_mean,0.7611755079809212
+shift25,44,drop history_prior_rate,0.5393304549911242
+shift25,44,only history_prior_rate,0.7579487273888474
+shift25,44,"label-free (drop homophily, history prior)",0.5292736606651647
+shift25,45,default,0.5361271137272304
+shift25,45,drop log_organisms,0.5288239732819973
+shift25,45,only log_organisms,0.6540557930769837
+shift25,45,drop log_antibiotics,0.5258786990990464
+shift25,45,only log_antibiotics,0.6990870073491335
+shift25,45,drop tested_density,0.5280052136125467
+shift25,45,only tested_density,0.6587851875486308
+shift25,45,drop org_degree_mean,0.5466968889513353
+shift25,45,only org_degree_mean,0.49210085358968236
+shift25,45,drop org_degree_std,0.5965924070922786
+shift25,45,only org_degree_std,0.25037882437434444
+shift25,45,drop abx_degree_mean,0.5511492885743678
+shift25,45,only abx_degree_mean,0.46823135000894106
+shift25,45,drop abx_degree_std,0.534535630871848
+shift25,45,only abx_degree_std,0.5807146923043192
+shift25,45,drop homophily_mean,0.5279962489792293
+shift25,45,only homophily_mean,0.6569134417677456
+shift25,45,drop hubness_mean,0.5219075538475637
+shift25,45,only hubness_mean,0.7601102619154855
+shift25,45,drop history_prior_rate,0.5221893261968817
+shift25,45,only history_prior_rate,0.7593520832432188
+shift25,45,"label-free (drop homophily, history prior)",0.5117350388003146
+shift25,46,default,0.5375598261875916
+shift25,46,drop log_organisms,0.5296093117940976
+shift25,46,only log_organisms,0.6586257237438394
+shift25,46,drop log_antibiotics,0.5265061618546013
+shift25,46,only log_antibiotics,0.7124055757304434
+shift25,46,drop tested_density,0.5289338575374228
+shift25,46,only tested_density,0.6646749841244892
+shift25,46,drop org_degree_mean,0.5401758163527898
+shift25,46,only org_degree_mean,0.5472482537645306
+shift25,46,drop org_degree_std,0.6027470577010775
+shift25,46,only org_degree_std,0.23662650591035747
+shift25,46,drop abx_degree_mean,0.5656578276931948
+shift25,46,only abx_degree_mean,0.3563762477094402
+shift25,46,drop abx_degree_std,0.5330501064933935
+shift25,46,only abx_degree_std,0.614244669088266
+shift25,46,drop homophily_mean,0.5269241900193187
+shift25,46,only homophily_mean,0.6787924407512957
+shift25,46,drop hubness_mean,0.5239586153919675
+shift25,46,only hubness_mean,0.766207374186072
+shift25,46,drop history_prior_rate,0.524024832815751
+shift25,46,only history_prior_rate,0.7677487643752212
+shift25,46,"label-free (drop homophily, history prior)",0.510767398343756
+rule25,42,default,0.32767845636985304
+rule25,42,drop tested_density,0.35365662549060545
+rule25,42,only tested_density,0.2786481737827002
+rule25,42,drop org_degree_mean,0.3565717628449487
+rule25,42,only org_degree_mean,0.2896363006923674
+rule25,42,drop org_degree_std,0.35149986540794026
+rule25,42,only org_degree_std,0.2898104196375203
+rule25,42,drop abx_degree_mean,0.3374221464140343
+rule25,42,only abx_degree_mean,0.28955352803364354
+rule25,42,drop abx_degree_std,0.3390013900841375
+rule25,42,only abx_degree_std,0.33192022453746606
+rule25,42,drop homophily_mean,0.29693028338519245
+rule25,42,only homophily_mean,0.6299911071684491
+rule25,42,drop history_prior_rate,0.2883072739848959
+rule25,42,only history_prior_rate,0.7647034050574291
+rule25,42,"label-free (drop homophily, history prior)",0.24394264278324548
+rule25,43,default,0.32981354176477706
+rule25,43,drop log_organisms,0.3360750222443767
+rule25,43,only log_organisms,0.27938309985039267
+rule25,43,drop tested_density,0.34127501601364896
+rule25,43,only tested_density,0.29696997580456747
+rule25,43,drop org_degree_mean,0.3498156648798385
+rule25,43,only org_degree_mean,0.32030132956734836
+rule25,43,drop org_degree_std,0.3578474812087361
+rule25,43,only org_degree_std,0.2682973091963349
+rule25,43,drop abx_degree_mean,0.3365156349812092
+rule25,43,only abx_degree_mean,0.40027967445285223
+rule25,43,drop abx_degree_std,0.33668155964553426
+rule25,43,only abx_degree_std,0.3095784869012569
+rule25,43,drop homophily_mean,0.30600648655718216
+rule25,43,only homophily_mean,0.6014627692533845
+rule25,43,drop history_prior_rate,0.2971420911301196
+rule25,43,only history_prior_rate,0.7602852967618438
+rule25,43,"label-free (drop homophily, history prior)",0.26293933500622685
+rule25,44,default,0.3675866986210375
+rule25,44,drop tested_density,0.3869840451838873
+rule25,44,only tested_density,0.3016057137522802
+rule25,44,drop org_degree_mean,0.3895042608447693
+rule25,44,only org_degree_mean,0.2707687442682344
+rule25,44,drop org_degree_std,0.38162362095976154
+rule25,44,only org_degree_std,0.32206190759058034
+rule25,44,drop abx_degree_mean,0.37820909999906693
+rule25,44,only abx_degree_mean,0.3149403676108141
+rule25,44,drop abx_degree_std,0.38549034746824484
+rule25,44,only abx_degree_std,0.28441742096247064
+rule25,44,drop homophily_mean,0.33495406406376393
+rule25,44,only homophily_mean,0.6706233373062042
+rule25,44,drop history_prior_rate,0.3302273767304456
+rule25,44,only history_prior_rate,0.7594652151929135
+rule25,44,"label-free (drop homophily, history prior)",0.2824276564161223
+rule25,45,default,0.344881847411981
+rule25,45,drop log_organisms,0.3579651426891198
+rule25,45,only log_organisms,0.2435236264173648
+rule25,45,drop tested_density,0.3500498817003384
+rule25,45,only tested_density,0.36806111688192134
+rule25,45,drop org_degree_mean,0.35720969137476793
+rule25,45,only org_degree_mean,0.33653769073450424
+rule25,45,drop org_degree_std,0.35469887467203837
+rule25,45,only org_degree_std,0.3253450925634945
+rule25,45,drop abx_degree_mean,0.3652377758811062
+rule25,45,only abx_degree_mean,0.2791645305533834
+rule25,45,drop abx_degree_std,0.3624249162077619
+rule25,45,only abx_degree_std,0.2806937766485468
+rule25,45,drop homophily_mean,0.31292037448590726
+rule25,45,only homophily_mean,0.658760532176487
+rule25,45,drop history_prior_rate,0.3087156094746256
+rule25,45,only history_prior_rate,0.7652564894940281
+rule25,45,"label-free (drop homophily, history prior)",0.25645321219090766
+rule25,46,default,0.3188720070799362
+rule25,46,drop tested_density,0.334293612781203
+rule25,46,only tested_density,0.2871941374950751
+rule25,46,drop org_degree_mean,0.330973233412779
+rule25,46,only org_degree_mean,0.291135348203944
+rule25,46,drop org_degree_std,0.34088193734526445
+rule25,46,only org_degree_std,0.2838881925994121
+rule25,46,drop abx_degree_mean,0.33436728116318104
+rule25,46,only abx_degree_mean,0.27651314042649305
+rule25,46,drop abx_degree_std,0.3353990810191123
+rule25,46,only abx_degree_std,0.2723820707456208
+rule25,46,drop homophily_mean,0.2985267807932709
+rule25,46,only homophily_mean,0.5280552715158742
+rule25,46,drop history_prior_rate,0.278516882999887
+rule25,46,only history_prior_rate,0.7634313872162158
+rule25,46,"label-free (drop homophily, history prior)",0.2454308160929648

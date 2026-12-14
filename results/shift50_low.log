@@ -1,0 +1,91 @@
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[93mWARNING [0m:   DEPRECATED FEATURE: The `run_simulation` function is deprecated and will be removed in a future version of Flower. Please use `flwr run` in the CLI instead to run your simulation. Refer to the Flower Tutorials for more details: https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+/Users/vikramadityasharma/Desktop/Projects/Capstone-amr-fed/.venv/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 10 clients (out of 10)
+*** SIGTERM received at time=1797224625 ***
+PC: @        0x181dfb50c  (unknown)  __psynch_cvwait
+    @        0x1168bf9a8  (unknown)  absl::lts_20230802::AbslFailureSignalHandler()
+    @        0x186e06144  (unknown)  _sigtramp
+    @        0x181e3d1b4  (unknown)  _pthread_cond_wait
+    @        0x101dbdfd8  (unknown)  _PySemaphore_Wait
+    @        0x101dbe16c  (unknown)  _PyParkingLot_Park
+    @        0x101e74e00  (unknown)  ThreadHandle_join
+    @        0x101e74950  (unknown)  PyThreadHandleObject_join
+    @        0x101ba1e08  (unknown)  method_vectorcall_VARARGS
+    @        0x101d35764  (unknown)  _PyEval_EvalFrameDefault
+    @        0x101b93e50  (unknown)  method_vectorcall
+    @        0x101d35764  (unknown)  _PyEval_EvalFrameDefault
+    @        0x101d29898  (unknown)  PyEval_EvalCode
+    @        0x101dd6614  (unknown)  run_eval_code_obj
+    @        0x101dd6030  (unknown)  run_mod
+    @        0x101dd5ddc  (unknown)  pyrun_file
+    @        0x101dd56d8  (unknown)  _PyRun_SimpleFileObject
+    @        0x101dd4f60  (unknown)  _PyRun_AnyFileObject
+    @        0x101e009c0  (unknown)  pymain_run_file_obj
+    @        0x101e000e0  (unknown)  pymain_run_file
+    @        0x101dff498  (unknown)  Py_RunMain
+    @        0x101e00c70  (unknown)  pymain_main
+    @        0x101e00dcc  (unknown)  Py_BytesMain
+    @        0x181d68d7c  (unknown)  start
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474: *** SIGTERM received at time=1797224625 ***
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474: PC: @        0x181dfb50c  (unknown)  __psynch_cvwait
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x1168bfac8  (unknown)  absl::lts_20230802::AbslFailureSignalHandler()
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x186e06144  (unknown)  _sigtramp
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x181e3d1b4  (unknown)  _pthread_cond_wait
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101dbdfd8  (unknown)  _PySemaphore_Wait
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101dbe16c  (unknown)  _PyParkingLot_Park
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101e74e00  (unknown)  ThreadHandle_join
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101e74950  (unknown)  PyThreadHandleObject_join
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101ba1e08  (unknown)  method_vectorcall_VARARGS
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101d35764  (unknown)  _PyEval_EvalFrameDefault
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101b93e50  (unknown)  method_vectorcall
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101d35764  (unknown)  _PyEval_EvalFrameDefault
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101d29898  (unknown)  PyEval_EvalCode
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101dd6614  (unknown)  run_eval_code_obj
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101dd6030  (unknown)  run_mod
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101dd5ddc  (unknown)  pyrun_file
+[2026-12-14 10:33:45,891 E 58114 5664919] logging.cc:474:     @        0x101dd56d8  (unknown)  _PyRun_SimpleFileObject
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x101dd4f60  (unknown)  _PyRun_AnyFileObject
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x101e009c0  (unknown)  pymain_run_file_obj
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x101e000e0  (unknown)  pymain_run_file
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x101dff498  (unknown)  Py_RunMain
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x101e00c70  (unknown)  pymain_main
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x101e00dcc  (unknown)  Py_BytesMain
+[2026-12-14 10:33:45,892 E 58114 5664919] logging.cc:474:     @        0x181d68d7c  (unknown)  start
+
+########## shift50/0.1/fedavg  seed=42 ##########
+shift50/0.1/fedavg | 10 hospitals | patients each: [1579, 1575, 1596, 1554, 1568, 1568, 1566, 1555, 1573, 1619]
+LOCAL-ONLY per-hospital macro-F1: [0.7048, 0.6717, 0.7085, 0.6715, 0.8352, 0.83, 0.8331, 0.8349, 0.6844, 0.8353] | weighted avg = 0.7575 | AUROC = 0.8524
+LOCAL-ONLY (val-selected epoch+cutoff): [0.7017, 0.7118, 0.7106, 0.6755, 0.8349, 0.8325, 0.8348, 0.8382, 0.7043, 0.8362] | weighted avg = 0.7648 | worst = 0.6755 | epochs [40, 28, 40, 36, 40, 28, 40, 28, 40, 24] | cutoffs [0.575, 0.575, 0.575, 0.7, 0.425, 0.375, 0.375, 0.225, 0.625, 0.275]

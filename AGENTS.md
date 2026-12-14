@@ -129,8 +129,11 @@ its vector in fit metrics → `TopologyAwareStrategy.aggregate_fit` converts sim
 | Louvain topology arm (done, corrected 2026-10-24) | `louvain_split(5)` actually yields **3 hospitals** (~73/21/5%). Topo-aware beats FedAvg on weighted best-round F1 (0.6987 vs 0.6785, std 0.006 vs 0.023) and beats its own local model on the largest hospital in 5/5 seeds (+0.024); on the middle/smallest hospitals both FedAvg and topo are *worse than local-only* (topo less so). Topo weights are near-uniform (~1/3 each) → **uniform-weight control (T=inf) not yet run**. C1/C2/C3 and "minority hospital" framing retired | `docs/2026-10-23-louvain-topology-results.md` |
 | 5-way baseline comparison (nb10, aggregates only) | FedMedian / FedTrimmedAvg / Topo are indistinguishable on best-round (≈0.698) and worst-hospital (≈0.67); final-round Topo 0.6786 ≈ FedTrimmedAvg 0.6777 > FedMedian 0.6542 > FedProx 0.6490 > FedAvg 0.6457. Topo does **not** clearly beat the robust baselines; earlier "wins all three metrics / final 0.6907" claim withdrawn | `docs/2026-10-23-louvain-topology-results.md` §6 |
 
+| Budget control + natural splits (final protocol, 2026-10/11) | at equal epochs FedAvg+FT = local-only at full data (+0.0003 org10, -0.0012 Louvain); topology v3 = its shuffled control; FedProx/FedMedian/uniform within 0.003 of FedAvg | `docs/2026-10-28-final-protocol-*-results.md`, `docs/2026-11-30-budget-matched-results.md` |
+| Data-level sweep 10/5/3/1/0.3% (2026-12-14, exploratory) | federation over equal-epoch local-only: ~0 at 10%, +0.01-0.03 at 3-1% (era 5x2, org10); no fingerprint beats FedAvg+FT on natural splits; rate + rule split: oracle <= +0.0018; shift25: both fingerprints beat FedAvg+FT and their shuffled controls (3%: label +0.0091, topology +0.0051, oracle +0.0106, 5 seeds) | `docs/2026-12-14-sweep-rate-rule-shift25-results.md`, `context.md` |
+
 **Do-not-claim list** (binding, from `research_outline.md` §J): no statistical-significance
-claims (n=3), no SOTA/generality, no "mean improves" (mean deltas are noise), no best-round-only
+claims from n=3 alone (report paired intervals; p near 0.05 with 3 seeds is weak), no SOTA/generality, no "mean improves" (mean deltas are noise), no best-round-only
 tables without final-round, no "we beat centralized" headline, no citing unverified references.
 
 ## Notebook index (drivers; output stripped — re-run on Colab)
@@ -155,9 +158,19 @@ tables without final-round, no "we beat centralized" headline, no citing unverif
 | 15 | org10_val_controls | `organism_community` n=10, **validation-selected protocol**, 8 arms: the six from nb12 plus two topology controls — `topo_shuffled` (each hospital gets another's fingerprint) and `invsize` (weights ∝ 1/n_train); `RUN_ARMS`/`TAG` split work across accounts, cell 8 merges; writes `results/amr_org10_val_<TAG>.json` |
 | 21 | budget_and_era | **Pre-registered** in `docs/2026-10-29-budget-and-era-preregistration.md`. Part A: budget-matched FedAvg + fine-tune test (FedAvg 24 rounds, local-only 104 epochs; smaller budgets read out by `federated/budget.py`) on Louvain + org10. Part B: `era_cluster_split` (2 eras x 5 hospitals), every arm + fine-tune: FedAvg, v3 topology, v3 cross-antibiogram, its shuffled control, oracle (true groups), SimFT. Arms/reports in `federated/budget_runs.py`; writes `results/amr_budget_<setting>_<TAG>.json`, `results/amr_era10_<TAG>.json` |
 | 12 | ten_hospitals | `organism_community` n=10: FedAvg / FedProx / FedMedian / FedTrimmedAvg / uniform control / Topo (run 2026-10-25; topo arm on Mac CPU, rest on Colab) |
+| 20 | topology_walkthrough | step-by-step walkthrough of the topology fingerprint |
+| 22 | shift_tests | injected rule change (`shift10/25/50/100`) and test panels; pre-registered `docs/2026-11-02-shift-test-preregistration.md` |
+| 23 | era5x2 | era 5x2 split run |
+| 24 | lowdata_era5x2 | era 5x2 at 10% / 3% data, FedAvg vs oracle (Colab) |
+| 25 | demo_results | demo for judges, no training (reads saved results) |
+| 26 | demo_training | demo for judges, small live training (~90 s on a Mac CPU) |
+| 27 | rate_and_rule_split | rate + rule split (artificial), every method at 10/5/3/1/0.3%; runs `scripts/2026-11-24-rate-and-rule-split.py` on the Mac |
+| 28 | demo_final_results | demo of nb16/17 results, no training |
+| 29 | pair_rate_lowdata | pair-rate split at low data (pre-registered `docs/2026-11-25-pair-rate-lowdata-preregistration.md`) |
 
 ## Docs index (append-only history; wrong claims are deleted, not left in place)
 
+- **Latest (2026-12-14):** `context.md` (where the project stands; start here), `docs/2026-12-14-sweep-rate-rule-shift25-results.md` (sweep, rate + rule, shift25 at five levels; exploratory), `docs/2026-11-30-handoff.md` (setup; status superseded by `context.md`), `docs/2026-11-30-new-tests-preregistration.md`, `docs/2026-11-30-budget-matched-results.md`.
 - **Latest analysis (2026-10-29, offline):** `docs/2026-10-29-label-heterogeneity-and-fingerprints.md` — fine-tune lead ≈ value of 8 extra
   epochs; headline splits have ~no P(y|x) heterogeneity (1.08-1.10x random); time era is the natural concept shift; label fingerprints vs
   measured transfer. Next run: notebook 21 (pre-registration `docs/2026-10-29-budget-and-era-preregistration.md`). Notebook 21 results (2026-11-02): fine-tune lead = training budget; oracle on the era split does not beat FedAvg + fine-tune. Next run: notebook 22 (`federated/shift_runs.py`, pre-registration `docs/2026-11-02-shift-test-preregistration.md`): injected concept shift (`shift10/25/50/100`) and different test panels (`panel50/20`); strongest shift first, stop if the oracle shows no headroom.
@@ -175,28 +188,24 @@ tables without final-round, no "we beat centralized" headline, no citing unverif
 
 ## Active work & TODOs
 
-**A. Active / blocked**
-1. Louvain re-run with per-hospital output (nb11) **done 2026-10-24** — see corrected results landscape.
-2. Next priority: (a) rerun nb12 topo and uniform arms on one machine; (b) confirm the 10-hospital topo weight
-   concentration (0.73 on one 3,322-patient hospital) is not a fingerprint artifact; (c) personalization.
-   Louvain is 3 hospitals (`n_clients=3`); nb11/nb13 previously passed `n_clients=5`, which gave the same 3 but misstated the setup.
-3. Keep `os.environ.pop("AMR_RNG_PROBE", None)` at the top of every arm cell (SIGFPE guard).
+**Status (2026-12-14): all experiments finished; nothing is running.** See `context.md`.
 
-**B. Next experiments (priority order)**
-1. Same-machine rerun of nb12 topo + uniform; the Louvain uniform control is in nb13 (not yet run).
-2. Personalization (local fine-tune after the last round); round-decay control (server LR / best-val round).
-3. Ablations: fingerprint without history / without homophily-hubness / size-only weights.
-4. Bootstrap CIs on per-hospital deltas; timing/cost logging.
+**A. Paper (`paper/main.tex`)**
+1. Rewritten on the original structure with the new results; compiles to ~8 pages, target 6. Decide what to cut (flowchart, per-hospital table, parts of Methods, references).
+2. Software versions in the Hardware paragraph come from the current environment; confirm what the runs used.
+3. Rebuild figure/tables with `.venv/bin/python paper/make_paper_assets.py`, then `cd paper && tectonic main.tex`. Upload `paper/main.tex` and `paper/fig/*` to Overleaf by hand (steps in `context.md` section 6).
 
-**C. Paper (`research_outline.md`)**
-- §G open questions (venue, author order, compute budget, code/data release, title choice).
-- Verify every §I citation before use; pin exact software versions for the reproducibility section.
+**B. Optional experiments (not needed for the paper as written)**
+1. `shift50` / `shift100` at low data for a dose-response figure (`scripts/2026-11-24-shift50-lowdata.py run shift50`).
+2. Adapted AdaFGL / FedStar / FedSSP / Ditto.
+3. More seeds on the natural-split sweep (3 now).
 
-**D. Housekeeping (team decisions, not unilateral)**
+**C. Housekeeping (team decisions, not unilateral)**
 - Reconcile `res.txt` specimen FedAvg numbers vs notebook-07 comparison table (documented mismatch).
-- Stale branches: `phase1-core-pipeline`, `phase3-federated`, `fix/spliting-tries`,
-  `phase5-topology-aware`, `topology-aware-aggregation`.
-- Unpinned `requirements.txt`; deprecated `run_simulation` in flwr 1.41.
+- Stale branches: `phase1-core-pipeline`, `phase3-federated`, `fix/spliting-tries`, `phase5-topology-aware`, `topology-aware-aggregation`.
+- Unpinned `requirements.txt`; deprecated `run_simulation` in flwr 1.41+.
+- `results/` is committed raw (decision 2026-12-14, ARMD ids are anonymous); `results_archive/` is an older sanitized copy and is no longer updated.
+- Running experiments: one at a time, with `caffeinate -dimsu`; runs may die silently, re-run the same command to resume.
 
 ## Evaluation protocol (federated runs)
 

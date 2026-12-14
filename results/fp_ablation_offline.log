@@ -1,0 +1,46 @@
+shift25 42 kept: ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 43 kept: ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 44 kept: ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 45 kept: ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 46 kept: ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+rule25 42 kept: ['tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 43 kept: ['log_organisms', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 44 kept: ['tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 45 kept: ['log_organisms', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 46 kept: ['tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+
+mean share of weight on the own group (oracle 0.80; equal weights over the 9 others would give 0.44):
+split                                       rule25  shift25
+set                                                        
+only history_prior_rate                      0.763    0.762
+only hubness_mean                              NaN    0.761
+only log_antibiotics                           NaN    0.718
+only tested_density                          0.306    0.678
+only homophily_mean                          0.618    0.671
+only log_organisms                           0.261    0.662
+only abx_degree_std                          0.296    0.612
+drop org_degree_std                          0.357    0.609
+drop abx_degree_mean                         0.350    0.573
+only org_degree_mean                         0.302    0.561
+drop org_degree_mean                         0.357    0.555
+default                                      0.338    0.550
+drop abx_degree_std                          0.352    0.546
+drop log_organisms                           0.347    0.543
+drop homophily_mean                          0.310    0.543
+drop tested_density                          0.353    0.541
+drop log_antibiotics                           NaN    0.540
+drop hubness_mean                              NaN    0.537
+drop history_prior_rate                      0.301    0.537
+label-free (drop homophily, history prior)   0.258    0.528
+only abx_degree_mean                         0.312    0.425
+only org_degree_std                          0.298    0.254
+shift25 42 10 ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 43 10 ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 44 10 ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 45 10 ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+shift25 46 10 ['log_organisms', 'log_antibiotics', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'hubness_mean', 'history_prior_rate']
+rule25 42 7 ['tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 43 8 ['log_organisms', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 44 7 ['tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 45 8 ['log_organisms', 'tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']
+rule25 46 7 ['tested_density', 'org_degree_mean', 'org_degree_std', 'abx_degree_mean', 'abx_degree_std', 'homophily_mean', 'history_prior_rate']

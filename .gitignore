@@ -27,3 +27,7 @@ ray_results/
 .DS_Store
 .vscode/
 .idea/
+# --- Raw run results (results/) ARE committed: ARMD is de-identified (anonymous ids), decided by the team 2026-12-14. `results_archive/` is the older sanitized copy (scripts/export_results.py). ---
+paper/*.log
+paper/*.synctex.gz
+paper/*.aux
